@@ -920,3 +920,28 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 }
 @media (max-width:420px){.cs-photo{width:210px}.cs-book3d .bk3d{--w:130px!important;--h:190px!important;--d:30px!important}}
 @media (prefers-reduced-motion:reduce){.cs-scene{transform:none}.cs-photo-play i{animation:none}}
+
+/* =====================================================================
+   Phones: the same hero scene as desktop, scaled to fit (zeal.js sets --s)
+   ===================================================================== */
+@media (max-width:900px){
+  .hero .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero .stage.stage{width:520px;height:540px;margin:6px 0 calc(540px * (var(--s,.7) - 1)) var(--ml,0);transform:scale(var(--s,.7));transform-origin:0 0}
+  .hero .stage .scene{transform:none}
+  .hero .stage .bk-float.b2,.hero .stage .fc2{display:block}
+  .hero .stage .fc2{display:flex}
+  .hero .stage .bk3d.bk-ink{--w:262px;--h:380px;--d:52px}
+  .hero .stage .float-card{font-size:.86rem;padding:14px 18px}
+}
+/* phones: cards keep their place; the rights card sits beside "Published" so the open book never covers it */
+@media (max-width:900px){
+  .hero .stage .scene .fc2{top:auto;bottom:16px;right:-4px;margin-top:0!important;opacity:1!important;transition:none}
+  .hero .stage .scene .fc3{left:-4px}
+}
+/* touch screens: a tap must not open the book or move cards; only scrolling does */
+@media (hover:none){
+  .stage:hover .scene .bk-open{--open:calc(.07 + var(--o,0)*.93);--leaf:clamp(0,(var(--o,0) - .5)*2.2,1);--by:calc(-32deg + var(--o,0)*24deg)}
+  .stage:hover .scene .bk-open .bk-cover,.stage:hover .scene .bk-open .bk-leaf{transition-duration:.35s;transition-delay:0s}
+  .stage:hover .bk-float.b1{transform:translate(calc(-56% + var(--o,0)*110px),-50%) translateZ(40px)}
+  .stage:hover .open-hint{opacity:calc(1 - var(--o,0)*5)}
+}

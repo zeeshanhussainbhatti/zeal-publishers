@@ -117,8 +117,15 @@
   var raf = 0;
   function update() {
     raf = 0;
-    var r = hero.getBoundingClientRect();
-    var o = Math.min(1, Math.max(0, -r.top / (r.height * 0.38)));
+    var o, vh = window.innerHeight;
+    if (window.innerWidth <= 900) {
+      // phones: the scene sits below the text, so open it as the scene itself scrolls into view
+      var sr = d.querySelector('.stage').getBoundingClientRect();
+      o = Math.min(1, Math.max(0, (vh * 0.42 - sr.top) / (vh * 0.3)));  // starts once the book is mid-screen
+    } else {
+      var r = hero.getBoundingClientRect();
+      o = Math.min(1, Math.max(0, -r.top / (r.height * 0.38)));
+    }
     scene.style.setProperty('--o', o.toFixed(3));
     var hint = d.querySelector('.open-hint'); if (hint) hint.style.setProperty('--o', o.toFixed(3));
   }
@@ -144,4 +151,17 @@ document.querySelectorAll('.hero-book').forEach(function (b) {
     raf = requestAnimationFrame(function () { sc.style.setProperty('--mx', x.toFixed(3)); sc.style.setProperty('--my', y.toFixed(3)); });
   });
   hero.addEventListener('pointerleave', function () { sc.style.setProperty('--mx', 0); sc.style.setProperty('--my', 0); });
+})();
+
+/* Phones: show the desktop hero scene, scaled down to fit the screen */
+(function () {
+  var st = document.querySelector('.hero .stage'); if (!st) return;
+  var W = 520;
+  function fit() {
+    if (window.innerWidth > 900) { st.style.removeProperty('--s'); return; }
+    var w = st.parentElement.getBoundingClientRect().width;
+    st.style.setProperty('--s', Math.min(1, w / W).toFixed(4));
+    st.style.setProperty('--ml', Math.max(0, (w - W * Math.min(1, w / W)) / 2).toFixed(1) + 'px');
+  }
+  fit(); window.addEventListener('resize', fit);
 })();
