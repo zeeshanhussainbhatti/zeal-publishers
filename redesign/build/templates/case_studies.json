@@ -68,7 +68,8 @@
       ]
     ],
     "facts_note": "Amazon figures as of December 2026; ranks change daily.",
-    "portrait": "/media/case-studies/kijjit-fox-portrait.jpg"
+    "portrait": "/media/case-studies/kijjit-fox-portrait.jpg",
+    "cover_img": "/media/case-studies/kijjit-fox-cover.jpg"
   },
   {
     "slug": "alejandro-plascencia",
@@ -158,7 +159,8 @@
     ],
     "pull": "I probably would never have gotten it done without his help, so I am so grateful.",
     "duration": "PT1M59S",
-    "portrait": "/media/case-studies/charles-lochner-portrait.jpg"
+    "portrait": "/media/case-studies/charles-lochner-portrait.jpg",
+    "cover_img": "/media/case-studies/charles-lochner-cover.jpg"
   },
   {
     "slug": "sheranne-shea-jubelirer",
@@ -202,6 +204,7 @@
     "pull": "We will keep right on working together.",
     "duration": "PT2M13S",
     "portrait": "/media/case-studies/sheranne-shea-jubelirer-portrait.jpg",
-    "video_landscape": true
+    "video_landscape": true,
+    "cover_img": "/media/case-studies/sheranne-shea-jubelirer-cover.jpg"
   }
 ]
