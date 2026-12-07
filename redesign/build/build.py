@@ -882,6 +882,26 @@ def render_contact(soup, path):
 </section>"""
     return assemble(soup, path, hero + REVIEWS)
 
+def render_reviews(path):
+    """/reviews: every real review (Google + Trustpilot) on one page. Built from data, not from a live page."""
+    tp = json.load(open(os.path.join(TPL, "trustpilot.json"), encoding="utf-8"))
+    n_tp = len([r for r in tp.get("reviews", []) if r.get("text")])
+    n_g = GOOGLE_REVIEWS.count('<figure class="rv')
+    hero = page_hero([("Home", "/"), ("Reviews", None)], f"{n_g + n_tp} author reviews · Google & Trustpilot",
+                     "What our authors <em>say about us.</em>",
+                     "Every review on this page is copied word for word from Google or Trustpilot, where you can read them in full. We never buy or write reviews.",
+                     f'<ul class="trust-row"><li>{ico("check")}<b>5.0</b>&nbsp;on Google</li><li>{ico("check")}5-star reviews on Trustpilot</li><li>{ico("check")}Unprompted, verified reviews</li></ul>', path=path)
+    title = "Zeal Publishers Reviews: Google & Trustpilot Author Feedback"
+    desc = "Read what authors say about Zeal Publishers on Google (5.0) and Trustpilot, word for word: first-time authors, memoirs and business books."
+    ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": SITE + "/reviews",
+                     "description": desc, "about": {"@id": SITE + "/#org"}})
+    shell = BeautifulSoup(f'<html><head><title>{esc(title)}</title><meta name="description" content="{esc(desc)}">'
+                          f'<link rel="canonical" href="{SITE}/reviews"><meta property="og:title" content="{esc(title)}">'
+                          f'<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}/reviews">'
+                          f'<meta property="og:image" content="{SITE}/static/zeal/og/zeal-default.png"><meta name="twitter:card" content="summary_large_image">'
+                          f'<script type="application/ld+json">{ld}</script></head><body></body></html>', "lxml")
+    return assemble(shell, path, hero + REVIEWS + cta_section(path, {"form_type": "reviews_consult"}))
+
 def render_callme(soup, path):
     how = [li.get_text(" ", strip=True) for li in soup.select(".how li")]
     card = f"""<div class="form-card reveal">
@@ -958,6 +978,11 @@ def legacy_hero(main, path):
 def render_legacy(soup, path):
     main = soup.find("main")
     hero = legacy_hero(main, path) if path in HERO_SWAP else ""
+    grid = main.select_one(".pf-hero__grid")
+    art = grid.select_one("svg.pf-art") if grid is not None else None
+    if art is not None and grid.find("h1"):
+        # swap the flat decorative drawing for the opening 3D book
+        art.replace_with(BeautifulSoup(hero_book(inline_html(grid.find("h1")), "Free calculator", path), "html.parser"))
     inner = "".join(str(c) for c in main.children)
     for el in soup.body.find_all(recursive=False):
         if isinstance(el, Tag) and el.get("id") and el.name == "div" and el.find_parent("main") is None and "zc-" not in classes(el) and el.get("id") not in ("main",):
@@ -995,6 +1020,9 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(doc)
         done += 1
+    if not only or "/reviews" in only:  # pages that come from data, not from a crawled page
+        out = os.path.join(ROOT, "reviews/index.html"); os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, "w", encoding="utf-8").write(mark_nav(render_reviews("/reviews"), "/reviews")); done += 1
     print(f"built {done} pages")
 
 if __name__ == "__main__":

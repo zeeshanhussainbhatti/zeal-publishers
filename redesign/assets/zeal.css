@@ -807,3 +807,37 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 .stage:hover .scene .fc2{margin-top:120px}
 .scene .fc2{opacity:calc(1 - var(--o,0)*2.5);transition:opacity .4s}
 .stage:hover .scene .fc2{opacity:0}
+
+/* =====================================================================
+   Tool pages whose calculator lives inside the hero:
+   the hero goes dark (new design), the calculator stays a light card
+   ===================================================================== */
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero){position:relative;overflow:hidden;color:#fff;
+  background:radial-gradient(1000px 500px at 90% -20%,rgba(201,162,74,.18),transparent 60%),radial-gradient(700px 400px at -10% 120%,rgba(184,56,44,.12),transparent 60%),var(--zp-ink)!important;
+  padding-top:56px!important;padding-bottom:80px!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero)::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 30%,#000 25%,transparent 70%)}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero)>*{position:relative}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-crumbs{font-size:.84rem;margin-bottom:26px}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-crumbs ol{gap:6px}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-crumbs :is(li,a){color:#8f98b3!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-crumbs a{color:#c8cee0!important;text-decoration:none}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-crumbs li+li::before{content:"/";margin-right:6px;opacity:.5}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .z-eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--zp-gold-2)!important;font:600 .78rem/1.4 var(--zp-sans)!important;letter-spacing:.16em!important;text-transform:uppercase;background:none!important;border:0!important;padding:0!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .z-eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+.legacy :is(.as-hero__title,.aic-hero__title,.ab-hero__title,.pf-hero__title){color:#fff!important;font-family:var(--zp-serif)!important;font-weight:600!important;letter-spacing:-.015em}
+.legacy :is(.as-hero__title,.aic-hero__title,.ab-hero__title,.pf-hero__title) :is(em,i){color:var(--zp-gold-2)!important;font-weight:400!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .z-lede{color:var(--zp-muted-d)!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-proof li{color:#d7dcea!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .s-proof li::before{filter:saturate(.8) brightness(1.1)}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) :is(.as-resume,.aic-resume,.ab-resume){color:var(--zp-muted-d)!important}
+.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero) .z-btn:not(.z-btn--ghost){background:linear-gradient(135deg,var(--zp-gold-2),var(--zp-gold))!important;color:var(--zp-ink)!important;border-color:transparent!important;border-radius:999px!important;box-shadow:0 10px 30px -10px rgba(201,162,74,.7)}
+/* the calculators themselves: light cards floating on the dark hero */
+.legacy :is(.as-start,.ab-calc,.pf-calc){background:var(--zp-card)!important;color:var(--zp-text)!important;border:1px solid rgba(230,201,127,.35)!important;border-radius:22px!important;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)!important;padding:28px!important}
+.legacy :is(.as-start,.ab-calc,.pf-calc) :is(h2,h3,label,b,p,span,output){color:inherit}
+.legacy .as-start__q{color:var(--zp-text)!important}
+.legacy .ab-countdown{background:rgba(255,255,255,.06)!important;border:1px solid rgba(230,201,127,.3)!important;color:#e0e4ef!important;border-radius:999px}
+.legacy .ab-countdown b{color:var(--zp-gold-2)!important}
+.legacy .ab-start{margin-top:22px}
+/* injected 3D book (royalty calculator has room beside its title) */
+.legacy .pf-hero__grid .hero-book{min-height:300px}
+@media (max-width:900px){.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero){padding-top:36px!important;padding-bottom:56px!important}.legacy :is(.as-start,.ab-calc,.pf-calc){padding:20px!important}}
