@@ -1,0 +1,222 @@
+/* Zeal live chat panel (Job 19). Loaded on idle or on the first tap by public/_chat.html; the launcher's own few
+ * rules live in components.css. Desktop: a docked 400×640 panel. Phones (and 200% zoom): a full-height sheet with
+ * safe-area insets. Tokens only (tokens.css): deep green, amber, cream, parchment; Lora for voice, Hind for text.
+ * Contrast: charcoal on white 15.9, cream on green 10.4, green-200 on green-900 7.35, amber-ink on parchment 4.79. */
+
+.zc { position: relative; z-index: 210; font-family: var(--z-font-body); color: var(--z-charcoal); }
+.zc *, .zc *::before, .zc *::after { box-sizing: border-box; }
+.zc [hidden] { display: none !important; }
+
+/* ---------- panel ---------- */
+.zc-panel {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: 20px; z-index: 211;
+  width: min(400px, calc(100vw - 40px)); height: min(640px, calc(100vh - 40px)); height: min(640px, calc(100dvh - 40px));
+  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--z-r-lg);
+  background: var(--z-cream); box-shadow: 0 0 0 1px rgba(4,48,31,.1), 0 10px 20px rgba(4,48,31,.08), 0 40px 90px -30px rgba(2,29,19,.55);
+  transform-origin: 100% 100%; opacity: 0; transform: translateY(14px) scale(.96);
+  transition: opacity var(--z-dur-2) var(--z-ease-out), transform var(--z-dur-3) var(--z-ease-out);
+}
+.zc.is-open .zc-panel { opacity: 1; transform: none; }
+.zc-panel:focus { outline: none; }
+
+/* ---------- header ---------- */
+.zc-head {
+  position: relative; flex: none; display: flex; align-items: center; gap: .8rem; padding: 14px 10px 14px 16px;
+  background: linear-gradient(160deg, var(--z-green) 0%, var(--z-green-900) 75%); color: var(--z-cream); isolation: isolate;
+}
+.zc-head::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: var(--z-grain-light); opacity: .06; mix-blend-mode: screen; }
+.zc-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--z-amber), var(--z-purple) 85%); }
+.zc-mark { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--z-green-600), var(--z-green-800) 70%); box-shadow: inset 0 0 0 1.5px rgba(239,154,16,.6); }
+.zc-mark img { width: 14px; height: auto; transform: rotate(10deg); }
+.zc-head__txt { flex: 1; min-width: 0; }
+.zc-title { font-family: var(--z-font-display); font-size: 1.15rem; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; color: var(--z-white); }
+.zc-title:focus { outline: none; }
+.zc-title:focus-visible { outline: 2px solid var(--z-amber); outline-offset: 2px; border-radius: 4px; }
+.zc-sub { display: flex; align-items: center; gap: .45rem; margin-top: 2px; font-size: .8125rem; line-height: 1.3; color: var(--z-green-200); }
+.zc-sub__more { margin-left: -.15rem; }
+@media (max-width: 419px) { .zc-sub__more { display: none; } }
+.zc-sub__dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--z-amber); box-shadow: 0 0 0 3px rgba(239,154,16,.22); }
+.zc-iconbtn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; color: var(--z-cream);
+  transition: background-color var(--z-dur-1); }
+.zc-iconbtn:hover { background: rgba(250,249,245,.1); }
+.zc-iconbtn:focus-visible { outline: 3px solid var(--z-amber); outline-offset: -3px; }
+.zc-iconbtn svg { width: 20px; height: 20px; }
+
+/* ---------- conversation ---------- */
+.zc-log {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px 14px 10px;
+  display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth;
+  background: linear-gradient(180deg, var(--z-parchment-50), var(--z-cream) 140px);
+}
+.zc-log:focus-visible { outline: 3px solid var(--z-amber); outline-offset: -3px; }
+.zc-msg { display: flex; flex-direction: column; max-width: 88%; animation: zc-in var(--z-dur-2) var(--z-ease-out) both; }
+.zc-msg--ai { align-self: flex-start; }
+.zc-msg--me { align-self: flex-end; align-items: flex-end; }
+.zc-who { display: flex; align-items: center; gap: .4rem; margin: 0 0 4px 4px; font-size: .6875rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--z-amber-ink); }
+.zc-who::before { content: ""; width: 14px; height: 1px; background: currentColor; opacity: .7; }
+.zc-bubble { padding: .7rem .95rem .6rem; border-radius: 18px; font-size: .96875rem; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; }
+.zc-msg--ai .zc-bubble { background: var(--z-white); border: 1px solid rgba(40,40,40,.09); border-bottom-left-radius: 6px;
+  box-shadow: 0 1px 2px rgba(4,48,31,.05); }
+.zc-msg--me .zc-bubble { background: var(--z-green); color: var(--z-cream); border-bottom-right-radius: 6px; white-space: pre-wrap; }
+.zc-bubble p + p, .zc-bubble p + ul, .zc-bubble ul + p { margin-top: .55em; }
+.zc-bubble ul { margin: .4em 0 0; padding-left: 1.1em; }
+.zc-bubble li + li { margin-top: .2em; }
+.zc-bubble li::marker { color: var(--z-amber-ink); }
+.zc-bubble a { color: var(--z-green); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(239,154,16,.8);
+  text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.zc-bubble a:hover { color: var(--z-amber-ink); }
+.zc-note { align-self: center; max-width: 92%; padding: .35rem .8rem; border-radius: var(--z-r-pill); background: var(--z-parchment);
+  color: var(--z-charcoal); font-size: .8125rem; text-align: center; }
+
+/* typing: three drops of ink */
+.zc-typing .zc-bubble { display: inline-flex; gap: 5px; align-items: center; padding: .85rem 1rem; }
+.zc-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--z-amber); animation: zc-ink 1.1s var(--z-ease-in-out) infinite; }
+.zc-typing i:nth-child(2) { animation-delay: .15s; }
+.zc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes zc-ink { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes zc-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* quick replies */
+.zc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 4px; animation: zc-in var(--z-dur-3) var(--z-ease-out) both; }
+.zc-chip { min-height: 44px; padding: .55rem 1rem .45rem; border-radius: var(--z-r-pill); border: 1.5px solid rgba(6,69,48,.35);
+  background: var(--z-white); color: var(--z-green); font-size: .9375rem; font-weight: 600; line-height: 1.2; text-align: left;
+  transition: background-color var(--z-dur-1), border-color var(--z-dur-1), transform var(--z-dur-2) var(--z-ease-out); }
+.zc-chip:hover { background: var(--z-green-50); border-color: var(--z-green); transform: translateY(-1px); }
+.zc-chip:focus-visible { outline: 3px solid var(--z-amber); outline-offset: 2px; }
+
+/* "Leave my number" pill (after "Not now") */
+.zc-cta { align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1rem .4rem;
+  border-radius: var(--z-r-pill); background: var(--z-amber-tint); color: var(--z-green-950); font-weight: 600; font-size: .9375rem; }
+.zc-cta:hover { background: var(--z-amber); }
+.zc-cta svg { width: 18px; height: 18px; }
+.zc-cta:focus-visible { outline: 3px solid var(--z-green); outline-offset: 2px; }
+
+/* ---------- the lead card ---------- */
+.zc-card { align-self: stretch; margin: 2px 0 4px; padding: 14px 14px 10px; border-radius: 18px; background: var(--z-parchment-50);
+  border: 1px solid var(--z-parchment-300); box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 8px 24px -16px rgba(2,29,19,.35);
+  animation: zc-in var(--z-dur-3) var(--z-ease-out) both; display: grid; gap: 10px; }
+.zc-card__head { display: flex; gap: .75rem; align-items: flex-start; }
+.zc-card__ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--z-green); color: var(--z-amber); }
+.zc-card__ic svg { width: 18px; height: 18px; }
+.zc-card__h { font-family: var(--z-font-display); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; color: var(--z-green); }
+.zc-card__p { margin-top: 2px; font-size: .875rem; line-height: 1.45; color: var(--z-ink-muted); text-wrap: pretty; }
+.zc-f { display: grid; gap: 3px; }
+.zc-f label { font-size: .875rem; font-weight: 600; color: var(--z-green); }
+.zc-f label span { font-weight: 400; color: var(--z-ink-muted); }
+.zc-in { width: 100%; min-height: 44px; padding: .7rem .85rem .55rem; border-radius: 12px; border: 1.5px solid rgba(40,40,40,.26);
+  background: var(--z-white); color: var(--z-charcoal); font-size: 1rem; line-height: 1.3; appearance: none; -webkit-appearance: none;
+  transition: border-color var(--z-dur-1), box-shadow var(--z-dur-1); }
+.zc-in:hover { border-color: var(--z-sage); }
+.zc-in:focus { outline: none; border-color: var(--z-green); box-shadow: 0 0 0 4px rgba(239,154,16,.35); }
+.zc-in[aria-invalid="true"] { border-color: var(--z-red-ink); }
+select.zc-in { padding-right: 1.9rem; cursor: pointer; background-repeat: no-repeat; background-position: right .55rem center; background-size: 16px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23064530' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E"); }
+.zc-phone { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 6px; }
+.zc-consent { display: flex; gap: .45rem; align-items: flex-start; font-size: .78125rem; line-height: 1.45; color: var(--z-ink-muted); }
+.zc-consent svg { width: 13px; height: 13px; flex: none; margin-top: .2em; }
+.zc-err { font-size: .875rem; font-weight: 600; color: var(--z-red-ink); }
+.zc-err:empty { display: none; }
+.zc-act { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.zc-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .5rem 1.25rem .4rem;
+  border-radius: var(--z-r-pill); background: var(--z-amber); color: var(--z-green-950); font-weight: 600; font-size: 1rem;
+  transition: background-color var(--z-dur-1), transform var(--z-dur-2) var(--z-ease-out), box-shadow var(--z-dur-2); }
+.zc-btn:hover { background: var(--z-amber-hover); transform: translateY(-1px); box-shadow: 0 10px 22px -12px rgba(239,154,16,.9); }
+.zc-btn:focus-visible { outline: 3px solid var(--z-green); outline-offset: 2px; }
+.zc-btn[disabled] { opacity: .65; pointer-events: none; }
+.zc-link { min-height: 44px; padding: 0 .5rem; color: var(--z-ink-muted); font-size: .9375rem; text-decoration: underline; text-underline-offset: .2em; }
+.zc-link:hover { color: var(--z-green); }
+.zc-link:focus-visible { outline: 3px solid var(--z-amber); outline-offset: 2px; border-radius: 6px; }
+.zc-done { display: flex; gap: .7rem; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--z-green-50);
+  border: 1px solid rgba(6,69,48,.18); color: var(--z-green); font-weight: 600; line-height: 1.4; animation: zc-in var(--z-dur-3) var(--z-ease-out) both; }
+.zc-done__ic { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--z-green); color: var(--z-amber); }
+.zc-done__ic svg { width: 18px; height: 18px; }
+
+/* ---------- composer ---------- */
+.zc-compose { flex: none; display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px 6px; background: var(--z-white);
+  border-top: 1px solid rgba(40,40,40,.1); }
+.zc-field { position: relative; flex: 1; min-width: 0; }
+.zc-input { display: block; width: 100%; min-height: 46px; max-height: 128px; padding: .72rem 1rem .58rem; border-radius: 23px; resize: none;
+  border: 1.5px solid rgba(40,40,40,.22); background: var(--z-cream); color: var(--z-charcoal); font-size: 1rem; line-height: 1.4; }
+.zc-input::placeholder { color: #77726A; }
+.zc-input:focus { outline: none; border-color: var(--z-green); box-shadow: 0 0 0 4px rgba(239,154,16,.3); background: var(--z-white); }
+.zc-input[disabled] { opacity: .7; cursor: not-allowed; }
+.zc-send { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--z-amber); color: var(--z-green-950);
+  transition: background-color var(--z-dur-1), transform var(--z-dur-2) var(--z-ease-out); }
+.zc-send:hover { background: var(--z-amber-hover); transform: translateY(-1px); }
+.zc-send:focus-visible { outline: 3px solid var(--z-green); outline-offset: 2px; }
+.zc-send[disabled] { background: var(--z-parchment); color: var(--z-ink-muted); pointer-events: none; }
+.zc-send svg { width: 20px; height: 20px; }
+.zc-count { position: absolute; right: 12px; top: -22px; padding: 1px 6px; border-radius: 6px; background: var(--z-parchment); font-size: .75rem; color: var(--z-charcoal); }
+.zc-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.zc-fine { flex: none; padding: 0 14px 10px; background: var(--z-white); font-size: .75rem; line-height: 1.4; color: var(--z-ink-muted); text-align: center; }
+.zc-fine a { color: var(--z-green); }
+
+/* ---------- the optional nudge (desktop, LIVE_CHAT_NUDGE=1 only) ---------- */
+.zc-nudge { position: fixed; right: 24px; bottom: 92px; z-index: 96; display: flex; align-items: flex-start; max-width: 300px;
+  border-radius: 16px 16px 6px 16px; background: var(--z-white); box-shadow: var(--z-shadow-3), 0 0 0 1px rgba(4,48,31,.08);
+  animation: zc-in var(--z-dur-3) var(--z-ease-out) both; }
+.zc-nudge__open { padding: 14px 4px 14px 16px; text-align: left; font-size: .9375rem; line-height: 1.45; color: var(--z-charcoal); }
+.zc-nudge__open b { display: block; font-family: var(--z-font-display); color: var(--z-green); font-size: 1rem; }
+.zc-nudge__x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--z-ink-muted); border-radius: 50%; }
+.zc-nudge__x svg { width: 16px; height: 16px; }
+.zc-nudge button:focus-visible { outline: 3px solid var(--z-amber); outline-offset: -3px; border-radius: 12px; }
+html.zc-open .zc-nudge { display: none; }
+
+/* ---------- phones and 200% zoom: a full-height sheet ---------- */
+@media (max-width: 759px) {
+  .zc-panel { inset: 0; right: 0; bottom: auto; width: 100%; height: 100vh; height: 100dvh; border-radius: 0;
+    transform-origin: 50% 100%; transform: translateY(24px); }
+  .zc-head { padding-top: calc(12px + env(safe-area-inset-top)); padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(8px, env(safe-area-inset-right)); }
+  .zc-log { padding-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .zc-msg { max-width: 92%; }
+  .zc-compose { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); }
+  .zc-fine { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .zc-nudge { display: none; }
+  html.zc-lock, html.zc-lock body { overflow: hidden; }
+}
+@media (max-width: 359px) {
+  .zc-phone { grid-template-columns: 5.6rem minmax(0, 1fr); }
+  .zc-card { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zc-panel, .zc.is-open .zc-panel { transform: none; }
+  .zc-typing i { animation: none; opacity: .8; }
+  .zc-log { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .zc-bubble, .zc-card, .zc-chip, .zc-input { border: 1px solid CanvasText; }
+}
+
+/* ---------- people in the chat (Job 24, LIVE_CHAT_HUMANS=1 only) ----------
+ * A person's message: parchment with an amber edge and their name in green (charcoal on parchment-50 15+:1),
+ * so it never looks like the AI's white bubble or the visitor's green one. */
+.zc-msg--agent { align-self: flex-start; }
+.zc-msg--agent .zc-bubble { background: var(--z-parchment-50); border: 1px solid var(--z-parchment-300); border-left: 3px solid var(--z-amber);
+  border-bottom-left-radius: 6px; white-space: pre-wrap; }
+.zc-who--agent { color: var(--z-green); letter-spacing: .08em; }
+.zc-who--agent::before { display: none; }
+.zc-who--agent svg { width: 13px; height: 13px; }
+.zc-sys { align-self: stretch; display: flex; align-items: center; gap: .6rem; margin: 4px 0; font-size: .8125rem; font-weight: 600;
+  color: var(--z-green); text-align: center; animation: zc-in var(--z-dur-2) var(--z-ease-out) both; }
+.zc-sys::before, .zc-sys::after { content: ""; flex: 1; height: 1px; background: rgba(6,69,48,.18); }
+.zc-head.is-human .zc-sub__dot { background: #5BD69A; box-shadow: 0 0 0 3px rgba(91,214,154,.25); }
+.zc-human { flex: none; display: flex; justify-content: center; padding: 8px 12px 2px; background: var(--z-white); border-top: 1px solid rgba(40,40,40,.08); }
+.zc-hbtn { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .35rem .95rem .3rem .8rem; border-radius: var(--z-r-pill);
+  border: 1.5px solid rgba(6,69,48,.3); background: var(--z-white); color: var(--z-green); font-size: .9375rem; font-weight: 600;
+  transition: background-color var(--z-dur-1), border-color var(--z-dur-1); }
+.zc-hbtn:hover { background: var(--z-green-50); border-color: var(--z-green); }
+.zc-hbtn:focus-visible { outline: 3px solid var(--z-amber); outline-offset: 2px; }
+.zc-hbtn[disabled] { opacity: .6; }
+.zc-hbtn svg { width: 17px; height: 17px; }
+.zc-hbtn__on { display: inline-flex; align-items: center; gap: .3rem; margin-left: .2rem; padding-left: .55rem; border-left: 1px solid rgba(6,69,48,.18);
+  font-size: .75rem; font-weight: 600; color: #1C7A4C; }
+.zc-hbtn__on i { width: 7px; height: 7px; border-radius: 50%; background: #1C8A55; box-shadow: 0 0 0 3px rgba(28,138,85,.18); }
+.zc-hstat { display: inline-flex; align-items: center; gap: .55rem; min-height: 40px; margin: 0; font-size: .875rem; font-weight: 600; color: var(--z-green); }
+.zc-hstat i { width: 9px; height: 9px; border-radius: 50%; background: var(--z-amber); animation: zc-wait 1.4s var(--z-ease-in-out) infinite; }
+@keyframes zc-wait { 50% { transform: scale(.6); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .zc-hstat i { animation: none; } }
+@media (max-width: 759px) { .zc-human { padding-inline: max(10px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-right)); } }
+@media (forced-colors: active) { .zc-msg--agent .zc-bubble, .zc-hbtn { border: 1px solid CanvasText; } }

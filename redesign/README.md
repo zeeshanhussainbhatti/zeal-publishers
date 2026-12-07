@@ -1,0 +1,50 @@
+# Zeal Publishers: redesigned site (all 98 pages)
+
+Every page from the live sitemaps, rebuilt in the new design (deep ink, warm paper, gold; Fraunces + Inter).
+
+## Preview locally
+
+```bash
+cd redesign && python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. Forms, chat, and the AI tools call the live backend (`/inbound`, `/chat/api/*`, `/tools/*`), so they only work once deployed on zealpublishers.com.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `index.html`, `*/index.html` | Generated pages (clean URLs: `/services` → `services/index.html`) |
+| `assets/zeal.css`, `assets/zeal.js` | The new design system and behaviour (shared by every page) |
+| `assets/legacy-theme.css` | Remaps the old `--z-*` design tokens to the new palette |
+| `static/` | Mirror of the live `/static` assets (tool engines, chat, fonts, blog images) |
+| `build/build.py` | The generator |
+| `build/source/` | Snapshot of every live page used as content source (Dec 2026) |
+| `build/templates/` | Homepage body, header, footer, icon sprite |
+
+## How pages are built
+
+| Page type | Count | Template |
+|---|---|---|
+| Home | 1 | Hand-built (`build/templates/home_main.html`) |
+| Service and landing pages | 25 | Dark hero with a free-quote form, content sections, auto card grids, FAQ, packages, reviews, CTA |
+| Blog posts | 42 | Article layout: hero, "In short" box, sticky table of contents, sidebar CTA, FAQ, related posts |
+| Blog index | 1 | Filterable card grid with cover images |
+| Local guides (states) | 5 | Article layout with short-answer box and TOC |
+| Services, Tools, Packages, Contact, Call me | 5 | Custom hub templates |
+| Interactive tools and games | 16 | Original widget markup and scripts kept intact inside the new header/footer. Their CSS loads in a low-priority cascade layer (`zlegacy`) with tokens remapped, so they match the new look and keep working |
+
+Each page keeps its original title, meta description, canonical URL, Open Graph tags and JSON-LD. Every lead form keeps the live contract (`POST /inbound`, same field names, `form_type`, `page`, honeypot, and hidden `magnet`/`segment` fields), and `zeal-capture.js`, `callnow-strip.js`, `gtag-events.js` and the live chat and voice assistant are loaded on every page.
+
+## Rebuild after editing
+
+```bash
+python3 redesign/build/build.py              # all pages
+python3 redesign/build/build.py /about /blog # just these
+```
+
+To refresh the content, replace the files in `build/source/` with new snapshots of the live pages, then rebuild.
+
+## Checked
+
+All 98 pages were loaded in Chromium at 1280px and 390px. Every page has exactly one H1 and a canonical link, no horizontal overflow, no JavaScript errors, and no missing assets.

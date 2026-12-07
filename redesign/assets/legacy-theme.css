@@ -1,0 +1,15 @@
+/* Remaps the original Zeal design tokens onto the redesign palette, so the
+   interactive tool widgets (calculators, games) match the new look. */
+:root{
+  --z-green:#0d1322; --z-green-950:#070a13; --z-green-900:#0d1322; --z-green-800:#151d31; --z-green-600:#1e2843;
+  --z-green-200:#d8d2c4; --z-green-100:#e9e2d3; --z-green-50:#f4efe5;
+  --z-sage:#5d6377; --z-sage-300:#a8b0c6;
+  --z-amber:#c9a24a; --z-amber-ink:#8a6a22; --z-amber-hover:#e6c97f; --z-amber-press:#b48d39; --z-amber-tint:#f3e6c6;
+  --z-cream:#f8f3ea; --z-parchment:#efe6d6; --z-parchment-50:#f8f3ea; --z-parchment-300:#e3d6bd;
+  --z-charcoal:#1b2033; --z-ink-muted:#5d6377;
+  --z-font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --z-font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --link:#8a6a22;
+}
+/* the old site header/footer/mobile bar are replaced by the redesign's */
+.z-header,.z-footer,.z-mbar{display:none!important}
