@@ -902,6 +902,78 @@ def render_reviews(path):
                           f'<script type="application/ld+json">{ld}</script></head><body></body></html>', "lxml")
     return assemble(shell, path, hero + REVIEWS + cta_section(path, {"form_type": "reviews_consult"}))
 
+CASES = json.load(open(os.path.join(TPL, "case_studies.json"), encoding="utf-8"))
+
+def head_shell(title, desc, url, ld, image=None):
+    image = image or SITE + "/static/zeal/og/zeal-default.png"
+    return BeautifulSoup(f'<html><head><title>{esc(title)}</title><meta name="description" content="{esc(desc)}">'
+                         f'<link rel="canonical" href="{SITE}{url}"><meta property="og:type" content="article"><meta property="og:title" content="{esc(title)}">'
+                         f'<meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{SITE}{url}">'
+                         f'<meta property="og:image" content="{image}"><meta name="twitter:card" content="summary_large_image">'
+                         f'<script type="application/ld+json">{json.dumps(ld)}</script></head><body></body></html>', "lxml")
+
+def cs_book(c, w=150, h=216, d=30):
+    return (f'<div class="bk3d {c["cover"]}" style="--w:{w}px;--h:{h}px;--d:{d}px"><div class="bk-face bk-front">'
+            f'<div class="bk-k">{esc(c["genre"].split("·")[0].strip())}</div><div class="bk-t" style="font-size:{w * .12:.0f}px">{esc(c["book"].split("(")[0].strip())}</div>'
+            f'<div class="bk-a"><span>{esc(c["name"])}</span><svg><use href="#i-quill"/></svg></div></div>'
+            f'<div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>{esc(c["book"][:28].upper())}</span></div>'
+            f'<div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div></div>')
+
+def cs_video(c):
+    return (f'<figure class="cs-video"><video controls preload="none" playsinline poster="/media/case-studies/{c["slug"]}.jpg" '
+            f'aria-label="{esc(c["name"])} talks about publishing {esc(c["book"])}"><source src="/media/case-studies/{c["slug"]}.mp4" type="video/mp4"></video>'
+            f'<figcaption>{esc(c["name"])}, in their own words</figcaption></figure>')
+
+def render_case_index(path):
+    cards = "".join(f"""<a class="cs-card" href="/case-studies/{c['slug']}">
+      <span class="cs-media"><img src="/media/case-studies/{c['slug']}.jpg" alt="{esc(c['name'])}" loading="lazy" width="480" height="853"><span class="cs-play">&#9654; Watch</span></span>
+      <span class="cs-body"><span class="tag">{esc(c['genre'])}</span><b>{esc(c['name'])}</b><i>{esc(c['book'])}</i><span class="cs-hl">{esc(c['headline'])}</span><span class="go">Read the case study →</span></span>
+    </a>""" for c in CASES)
+    hero = page_hero([("Home", "/"), ("Case studies", None)], f"{len(CASES)} author stories · on video", "Real authors. Real books. <em>In their own words.</em>",
+                     "Each story is built from the author's own video: where they started, what we did together, and the book they now hold. Quotes are word for word.", path=path)
+    title = "Case Studies: Authors Who Published With Zeal Publishers"
+    desc = "Video case studies from Zeal Publishers authors: faith books, a bilingual memoir and more, with what we did, how long it took and the result."
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": SITE + path, "about": {"@id": SITE + "/#org"},
+          "hasPart": [{"@type": "Article", "headline": c["headline"], "url": f"{SITE}/case-studies/{c['slug']}"} for c in CASES]}
+    body = f'<section class="sec"><div class="wrap"><div class="cs-grid">{cards}</div></div></section>'
+    return assemble(head_shell(title, desc, path, ld), path, hero + body + REVIEWS + cta_section(path, {"form_type": "case_study_consult"}))
+
+def render_case(c):
+    path = f"/case-studies/{c['slug']}"
+    stats = "".join(f"<div><b>{esc(v)}</b><span>{esc(k)}</span></div>" for v, k in c["stats"])
+    right = f'<div class="cs-hero-book" aria-hidden="true"><div class="bk-bob">{cs_book(c, 210, 300, 44)}</div></div>'
+    extra = f'<p class="cs-author">{esc(c["name"])} · <i>{esc(c["book"])}</i></p>'
+    hero = page_hero([("Home", "/"), ("Case studies", "/case-studies"), (c["name"], None)], "Case study · " + c["genre"], esc(c["headline"]), esc(c["summary"]), extra, right, path=path)
+    quotes = "".join(f'<blockquote class="cs-q"><p>&ldquo;{esc(q)}&rdquo;</p><cite>{esc(c["name"])}</cite></blockquote>' for q in c["quotes"])
+    steps = "".join(f"<li>{esc(s)}</li>" for s in c["approach"])
+    svcs = "".join(f"<li>{ico('check')}{esc(s)}</li>" for s in c["services"])
+    others = [o for o in CASES if o is not c]
+    more = "".join(f'<a href="/case-studies/{o["slug"]}"><b>{esc(o["name"])}</b><span>{esc(o["book"])}</span><span class="go">Read →</span></a>' for o in others)
+    body = f"""<section class="proof cs-proof"><div class="wrap"><div class="proof-grid cs-stats">{stats}</div></div></section>
+<section class="sec"><div class="wrap cs-layout">
+  <div class="content">
+    <span class="eyebrow">The starting point</span><h2 id="challenge">Where {esc(c["name"].split()[-1] if c["name"].startswith("Dr.") else c["name"].split()[0])} started</h2><p>{esc(c["challenge"])}</p>
+    <span class="eyebrow">What we did</span><h2 id="approach">How Zeal helped</h2><ol class="cs-steps">{steps}</ol>
+    <span class="eyebrow">The result</span><h2 id="result">Where the book is now</h2><p>{esc(c["result"])}</p>
+    <div class="cs-pull"><p>&ldquo;{esc(c["pull"])}&rdquo;</p><span>{esc(c["name"])}</span></div>
+    <h2 id="words">In {esc(c["name"].split()[0] if not c["name"].startswith("Dr.") else c["name"])}'s own words</h2>
+    <div class="cs-quotes">{quotes}</div>
+  </div>
+  <aside class="side cs-side">{cs_video(c)}<div class="cs-svcs"><b>Services used</b><ul>{svcs}</ul></div>{side_cta(path)}</aside>
+</div></section>
+<section class="sec tight alt"><div class="wrap"><div class="sec-head" style="margin-bottom:28px"><h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">More author stories</h2></div><div class="related">{more}</div></div></section>"""
+    title = f"{c['name']}: {c['book'].split('(')[0].strip()} | Zeal Publishers Case Study"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "headline": c["headline"], "description": c["summary"], "url": SITE + path,
+         "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "about": {"@type": "Book", "name": c["book"], "author": {"@type": "Person", "name": c["name"]}},
+         "image": f"{SITE}/media/case-studies/{c['slug']}.jpg"},
+        {"@type": "VideoObject", "name": f"{c['name']} on publishing {c['book']} with Zeal Publishers", "description": c["summary"],
+         "thumbnailUrl": f"{SITE}/media/case-studies/{c['slug']}.jpg", "contentUrl": f"{SITE}/media/case-studies/{c['slug']}.mp4",
+         "uploadDate": "2026-12-07", "duration": c["duration"]},
+        {"@type": "Review", "itemReviewed": {"@id": SITE + "/#org"}, "author": {"@type": "Person", "name": c["name"]}, "reviewBody": " ".join(c["quotes"])}]}
+    shell = head_shell(title, c["summary"][:158], path, ld, f"{SITE}/media/case-studies/{c['slug']}.jpg")
+    return assemble(shell, path, hero + body + cta_section(path, {"form_type": "case_study_consult"}))
+
 def render_callme(soup, path):
     how = [li.get_text(" ", strip=True) for li in soup.select(".how li")]
     card = f"""<div class="form-card reveal">
@@ -1020,6 +1092,10 @@ def main():
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(doc)
         done += 1
+    if not only or "/case-studies" in only:
+        for pth, doc in [("/case-studies", render_case_index("/case-studies"))] + [(f"/case-studies/{c['slug']}", render_case(c)) for c in CASES]:
+            out = os.path.join(ROOT, pth.strip("/") + "/index.html"); os.makedirs(os.path.dirname(out), exist_ok=True)
+            open(out, "w", encoding="utf-8").write(mark_nav(doc, pth)); done += 1
     if not only or "/reviews" in only:  # pages that come from data, not from a crawled page
         out = os.path.join(ROOT, "reviews/index.html"); os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(mark_nav(render_reviews("/reviews"), "/reviews")); done += 1

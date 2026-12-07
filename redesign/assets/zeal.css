@@ -841,3 +841,51 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 /* injected 3D book (royalty calculator has room beside its title) */
 .legacy .pf-hero__grid .hero-book{min-height:300px}
 @media (max-width:900px){.legacy :is(.as-hero,.aic-hero,.ab-hero,.pf-hero){padding-top:36px!important;padding-bottom:56px!important}.legacy :is(.as-start,.ab-calc,.pf-calc){padding:20px!important}}
+
+/* Case studies */
+.cs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.cs-card{display:grid;grid-template-columns:200px 1fr;background:var(--zp-card);border:1px solid var(--zp-paper-2);border-radius:20px;overflow:hidden;transition:.25s}
+.cs-card:hover{border-color:rgba(201,162,74,.6);box-shadow:var(--zp-shadow)}
+.cs-media{position:relative;background:var(--zp-ink)}
+.cs-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:9/14}
+.cs-play{position:absolute;left:14px;bottom:14px;background:rgba(13,19,34,.85);color:var(--zp-gold-2);font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid rgba(230,201,127,.4)}
+.cs-body{padding:26px;display:flex;flex-direction:column;gap:8px}
+.cs-body .tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--zp-gold-ink);font-weight:600}
+.cs-body b{font-family:var(--zp-serif);font-size:1.5rem;font-weight:600;line-height:1.15}
+.cs-body i{font-family:var(--zp-serif);color:var(--zp-gold-ink)}
+.cs-hl{color:var(--zp-muted);font-size:.95rem;margin-top:6px}
+.cs-body .go{margin-top:auto;font-weight:600;color:var(--zp-gold-ink);font-size:.88rem}
+.cs-hero-book{display:grid;place-items:center;perspective:1300px;min-height:340px}
+.cs-hero-book .bk3d{--by:-28deg;--bx:9deg}
+.cs-author{color:#d7dcea;margin-top:16px;font-size:1.02rem}
+.cs-author i{color:var(--zp-gold-2);font-family:var(--zp-serif)}
+.cs-proof .proof-grid{grid-template-columns:repeat(3,1fr)}
+.cs-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:60px;align-items:start}
+.cs-layout .content .eyebrow{margin-top:2.2em}
+.cs-layout .content .eyebrow:first-child{margin-top:0}
+.cs-steps{counter-reset:s;list-style:none;padding:0!important;display:grid;gap:12px}
+.cs-steps li{counter-increment:s;position:relative;padding:16px 18px 16px 62px;background:var(--zp-card);border:1px solid var(--zp-paper-2);border-radius:14px}
+.cs-steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--zp-ink);color:var(--zp-gold-2);display:grid;place-items:center;font-family:var(--zp-serif);font-size:.95rem}
+.content .cs-steps li+li{margin-top:0}
+.cs-pull{margin:2em 0!important;padding:34px;border-radius:20px;background:linear-gradient(160deg,var(--zp-ink),var(--zp-ink-3));color:#fff;max-width:820px}
+.cs-pull p{font-family:var(--zp-serif);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;color:#fff!important}
+.cs-pull span{display:block;margin-top:12px;color:var(--zp-gold-2);font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+.cs-quotes{display:grid;gap:14px}
+.content .cs-q{border-left:3px solid var(--zp-gold);background:var(--zp-card);padding:18px 22px;border-radius:0 14px 14px 0}
+.cs-side{top:96px}
+.cs-video{margin:0;border-radius:18px;overflow:hidden;background:var(--zp-ink);box-shadow:var(--zp-shadow)}
+.cs-video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.cs-video figcaption{padding:12px 16px;color:var(--zp-muted-d);font-size:.85rem}
+.cs-svcs{background:var(--zp-card);border:1px solid var(--zp-paper-2);border-radius:18px;padding:22px}
+.cs-svcs b{display:block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--zp-gold-ink);margin-bottom:12px}
+.cs-svcs ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
+.cs-svcs li{display:flex;gap:8px;align-items:center}
+.cs-svcs svg{width:16px;height:16px;color:var(--zp-gold-ink)}
+@media (max-width:1100px){.cs-layout{grid-template-columns:1fr}.cs-side{position:static;grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.cs-grid{grid-template-columns:1fr}.cs-hero-book{display:none}}
+@media (max-width:600px){.cs-card{grid-template-columns:1fr}.cs-media img{aspect-ratio:4/3;object-position:50% 20%}.cs-side{grid-template-columns:1fr}.cs-proof .proof-grid{grid-template-columns:1fr}}
+
+.brand-name{white-space:nowrap}
+.menu{gap:22px}
+@media (max-width:1240px){.menu{gap:16px;font-size:.88rem}}
+@media (max-width:1100px){.menu li:nth-child(3){display:none}}
