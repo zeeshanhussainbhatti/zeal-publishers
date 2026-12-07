@@ -594,3 +594,16 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 }
 
 .cards .card .kept-form{box-shadow:none;padding:0;background:none;border:0}
+
+/* Trustpilot reviews */
+.tp-reviews{background:var(--zp-card)}
+.tp-reviews .rv{background:var(--zp-paper);border-color:var(--zp-paper-2)}
+.tp-reviews .rv.hl{background:var(--zp-ink)}
+.tp-stars{display:inline-flex;gap:3px;margin-bottom:12px}
+.tp-stars i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;background:#dcdce6;color:#fff;font-size:.8rem;border-radius:2px}
+.tp-stars i.on{background:#00b67a}
+.tp-card .tp-stars{margin-bottom:4px}
+.tp-card .score{color:#00b67a}
+.tp-title{display:block;font-family:var(--zp-serif);font-size:1.1rem;margin-bottom:6px}
+.rv.hl .tp-title{color:#fff}
+.tp-card .tp-stars{display:flex}.tp-card strong{display:block}

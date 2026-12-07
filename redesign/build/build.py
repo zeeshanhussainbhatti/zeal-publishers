@@ -38,7 +38,53 @@ def section_by_id(main, sid):
     m = re.search(r'(<section[^>]*\bid="%s"[^>]*>.*?</section>)' % sid, main, re.S)
     return m.group(1) if m else ""
 
-REVIEWS = section_by_id(HOME_MAIN, "reviews")
+GOOGLE_REVIEWS = section_by_id(HOME_MAIN, "reviews")
+
+def trustpilot_section():
+    """Trustpilot reviews, from build/templates/trustpilot.json (hidden while it has no reviews)."""
+    d = json.load(open(os.path.join(TPL, "trustpilot.json"), encoding="utf-8"))
+    revs = [r for r in d.get("reviews", []) if r.get("text")]
+    if not revs:
+        return ""
+    e = html.escape
+    def stars(n):
+        n = max(0, min(5, round(float(n or 5))))
+        return '<span class="tp-stars" role="img" aria-label="%d out of 5 stars">%s</span>' % (
+            n, "".join('<i class="%s">★</i>' % ("on" if i < n else "") for i in range(5)))
+    score = d.get("trustscore")
+    count = d.get("review_count")
+    card = f"""<div class="rating-card tp-card reveal">
+        <span class="score">{e(str(score)) if score else "★"}</span>
+        <div>{stars(score or 5)}<strong>Trustpilot{(" · " + e(str(count)) + " reviews") if count else ""}</strong><br>
+        <a href="{e(d.get("profile_url", ""))}" target="_blank" rel="noopener">See all reviews on Trustpilot</a></div>
+      </div>"""
+    items = []
+    for i, r in enumerate(revs):
+        who = e(r.get("name", "Trustpilot reviewer"))
+        meta = " · ".join(x for x in [e(r.get("country", "")), e(r.get("date", ""))] if x)
+        ttl = f'<b class="tp-title">{e(r["title"])}</b>' if r.get("title") else ""
+        items.append(f"""<figure class="rv tp-rv{' hl' if i == 0 else ''} reveal">
+        {stars(r.get("stars", 5))}
+        <blockquote>{ttl}<p>{e(r["text"])}</p></blockquote>
+        <figcaption class="who"><span class="av">{who[:1].upper()}</span><span><b>{who}</b><span>{meta + " · " if meta else ""}Trustpilot review</span></span></figcaption>
+      </figure>""")
+    return f"""<section class="reviews tp-reviews" id="trustpilot" aria-labelledby="tp-h">
+  <div class="wrap">
+    <div class="rv-head">
+      <div class="sec-head reveal" style="margin:0">
+        <span class="eyebrow">Verified on Trustpilot</span>
+        <h2 id="tp-h">What authors say <em>on Trustpilot.</em></h2>
+        <p class="lead">Independent reviews, word for word as authors posted them.</p>
+      </div>
+      {card}
+    </div>
+    <div class="rv-grid">{"".join(items)}</div>
+  </div>
+</section>"""
+
+TRUSTPILOT = trustpilot_section()
+REVIEWS = GOOGLE_REVIEWS + TRUSTPILOT
+HOME_MAIN = HOME_MAIN.replace(GOOGLE_REVIEWS, REVIEWS, 1) if GOOGLE_REVIEWS else HOME_MAIN
 PACKAGES = section_by_id(HOME_MAIN, "packages")
 CTA = section_by_id(HOME_MAIN, "contact")
 PROCESS = section_by_id(HOME_MAIN, "process")
