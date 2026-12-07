@@ -67,7 +67,8 @@
         "5.0 ★ (1 review)"
       ]
     ],
-    "facts_note": "Amazon figures as of December 2026; ranks change daily."
+    "facts_note": "Amazon figures as of December 2026; ranks change daily.",
+    "portrait": "/media/case-studies/kijjit-fox-portrait.jpg"
   },
   {
     "slug": "alejandro-plascencia",
@@ -110,7 +111,9 @@
       "Don't feel like you have to navigate the publishing process alone."
     ],
     "pull": "Then I connected with Zeal Publishers, and things started to change.",
-    "duration": "PT1M29S"
+    "duration": "PT1M29S",
+    "portrait": "/media/case-studies/alejandro-plascencia-portrait.jpg",
+    "cover_img": "/media/case-studies/alejandro-plascencia-cover.jpg"
   },
   {
     "slug": "charles-lochner",
@@ -154,16 +157,17 @@
       "They have been terrific from the very beginning and have been a great help."
     ],
     "pull": "I probably would never have gotten it done without his help, so I am so grateful.",
-    "duration": "PT1M59S"
+    "duration": "PT1M59S",
+    "portrait": "/media/case-studies/charles-lochner-portrait.jpg"
   },
   {
     "slug": "sheranne-shea-jubelirer",
     "name": "SherAnne Shea Jubelirer",
-    "book": "Creative non-fiction and other writings (2nd edition)",
+    "book": "My Creative Non-Fiction and Other Writings (2nd edition)",
     "genre": "Creative non-fiction · returning author",
     "cover": "bk-ink",
     "headline": "A returning author who keeps publishing with Zeal: two books so far, more on the way.",
-    "summary": "SherAnne has worked with Sam Taylor at Zeal Publishers over several months. Her fourth book, a second edition of her creative non-fiction and other writings, is out, another is due soon, and more are in preparation.",
+    "summary": "SherAnne has worked with Sam Taylor at Zeal Publishers over several months. Her fourth book, the second edition of My Creative Non-Fiction and Other Writings, is out, another is due soon, and more are in preparation.",
     "stats": [
       [
         "2 books",
@@ -186,7 +190,7 @@
     "challenge": "An experienced author with several books, SherAnne wanted a publishing partner she could keep working with, book after book.",
     "approach": [
       "She has worked with Sam Taylor and Zeal Publishers over a couple of months.",
-      "Together they completed her fourth book, a second edition of her creative non-fiction and other writings.",
+      "Together they completed her fourth book, the second edition of My Creative Non-Fiction and Other Writings.",
       "Another book is due to be delivered soon, with more in preparation."
     ],
     "result": "Two books published with Zeal so far and more on the way. In her words, \"We will keep right on working together.\"",
@@ -196,6 +200,8 @@
       "We will keep right on working together."
     ],
     "pull": "We will keep right on working together.",
-    "duration": "PT2M13S"
+    "duration": "PT2M13S",
+    "portrait": "/media/case-studies/sheranne-shea-jubelirer-portrait.jpg",
+    "video_landscape": true
   }
 ]

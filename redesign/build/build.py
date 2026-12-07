@@ -932,6 +932,10 @@ def head_shell(title, desc, url, ld, image=None):
                          f'<script type="application/ld+json">{json.dumps(ld)}</script></head><body></body></html>', "lxml")
 
 def cs_book(c, w=150, h=216, d=30):
+    if c.get("cover_img"):  # the real cover, from the author's video
+        return (f'<div class="bk3d {c["cover"]}" style="--w:{w}px;--h:{h}px;--d:{d}px"><div class="bk-face bk-front cs-cover-img" style="background-image:url({c["cover_img"]})"></div>'
+                f'<div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>{esc(c["book"][:28].upper())}</span></div>'
+                f'<div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div></div>')
     return (f'<div class="bk3d {c["cover"]}" style="--w:{w}px;--h:{h}px;--d:{d}px"><div class="bk-face bk-front">'
             f'<div class="bk-k">{esc(c["genre"].split("·")[0].strip())}</div><div class="bk-t" style="font-size:{w * .12:.0f}px">{esc(c["book"].split("(")[0].strip())}</div>'
             f'<div class="bk-a"><span>{esc(c["name"])}</span><svg><use href="#i-quill"/></svg></div></div>'
@@ -939,7 +943,8 @@ def cs_book(c, w=150, h=216, d=30):
             f'<div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div></div>')
 
 def cs_video(c):
-    return (f'<figure class="cs-video"><video controls preload="none" playsinline poster="/media/case-studies/{c["slug"]}.jpg" '
+    land = " landscape" if c.get("video_landscape") else ""
+    return (f'<figure class="cs-video{land}" id="video"><video controls preload="none" playsinline poster="/media/case-studies/{c["slug"]}.jpg" '
             f'aria-label="{esc(c["name"])} talks about publishing {esc(c["book"])}"><source src="/media/case-studies/{c["slug"]}.mp4" type="video/mp4"></video>'
             f'<figcaption>{esc(c["name"])}, in their own words</figcaption></figure>')
 
@@ -967,7 +972,16 @@ def cs_facts(c):
 def render_case(c):
     path = f"/case-studies/{c['slug']}"
     stats = "".join(f"<div><b>{esc(v)}</b><span>{esc(k)}</span></div>" for v, k in c["stats"])
-    right = f'<div class="cs-hero-book" aria-hidden="true"><div class="bk-bob">{cs_book(c, 210, 300, 44)}</div></div>'
+    right = f"""<div class="cs-stage" data-cs-stage>
+      <div class="cs-scene">
+        <a class="cs-photo" href="#video" aria-label="Watch {esc(c['name'])}'s video">
+          <img src="{c['portrait']}" alt="{esc(c['name'])}, author of {esc(c['book'])}" width="480" height="640">
+          <span class="cs-photo-play"><i>&#9654;</i> Watch {esc(c['name'].split()[0] if not c['name'].startswith('Dr.') else 'Dr. ' + c['name'].split()[-1])}'s story</span>
+        </a>
+        <div class="cs-book3d" aria-hidden="true"><div class="bk-bob">{cs_book(c, 168, 246, 38)}</div></div>
+        <div class="cs-badge"><b>{esc(c['stats'][0][0])}</b><span>{esc(c['stats'][0][1])}</span></div>
+      </div>
+    </div>"""
     extra = f'<p class="cs-author">{esc(c["name"])} · <i>{esc(c["book"])}</i></p>'
     if c.get("amazon"):
         extra += f'<p style="margin-top:16px"><a class="btn btn-ghost" href="{esc(c["amazon"])}" target="_blank" rel="noopener">See the book on Amazon {ico("arrow")}</a></p>'

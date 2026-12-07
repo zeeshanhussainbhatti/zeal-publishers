@@ -132,3 +132,16 @@ document.querySelectorAll('.hero-book').forEach(function (b) {
   b.addEventListener('click', function () { b.classList.toggle('is-open'); });
   b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.classList.toggle('is-open'); } });
 });
+
+/* Case study hero: the photo + book scene follows the pointer */
+(function () {
+  var st = document.querySelector('[data-cs-stage]');
+  if (!st || !(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches)) return;
+  var sc = st.querySelector('.cs-scene'), hero = st.closest('.page-hero') || st, raf = 0;
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () { sc.style.setProperty('--mx', x.toFixed(3)); sc.style.setProperty('--my', y.toFixed(3)); });
+  });
+  hero.addEventListener('pointerleave', function () { sc.style.setProperty('--mx', 0); sc.style.setProperty('--my', 0); });
+})();
