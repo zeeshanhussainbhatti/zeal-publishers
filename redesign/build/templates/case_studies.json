@@ -7,8 +7,27 @@
     "cover": "bk-ink",
     "headline": "A first book on faith, published in about eight weeks, with no AI anywhere in it.",
     "summary": "Kijjit wanted a publisher who would give a deeply personal book on faith the care and attention it demanded. Zeal designed the cover from his concept, edited and proofread every page by hand, and published it in paperback, hardback and ebook in about eight weeks.",
-    "stats": [["~8 weeks", "first contact to finished book"], ["3 formats", "paperback, hardback, ebook"], ["0% AI", "human-made, cover to text"]],
-    "services": ["Cover design", "Editing & proofreading", "Paperback & hardback", "Amazon KDP ebook", "Author website (in progress)"],
+    "stats": [
+      [
+        "~8 weeks",
+        "first contact to finished book"
+      ],
+      [
+        "#991",
+        "Catholicism Self Help, Kindle"
+      ],
+      [
+        "0% AI",
+        "human-made, cover to text"
+      ]
+    ],
+    "services": [
+      "Cover design",
+      "Editing & proofreading",
+      "Paperback & hardback",
+      "Amazon KDP ebook",
+      "Author website (in progress)"
+    ],
     "challenge": "This book was about his relationship with God and the message he wanted to share with the world, so he needed a publisher who would treat it with care. It also mattered to him that no AI was used: he wanted a completely human-made book.",
     "approach": [
       "A dedicated project manager explained where the book was in the process and what came next, from first contact to the finished copy.",
@@ -24,7 +43,31 @@
       "I wanted to outsource that to professionals who knew exactly what they were doing so that I could focus on the writing… And I really think it was worth it."
     ],
     "pull": "It's great to be able to say I've published my first book.",
-    "duration": "PT2M28S"
+    "duration": "PT2M28S",
+    "amazon": "https://www.amazon.com/dp/B0HJFNXYVM",
+    "facts": [
+      [
+        "Publisher",
+        "Zeal Publishers"
+      ],
+      [
+        "Published",
+        "September 10, 2026"
+      ],
+      [
+        "Print length",
+        "254 pages"
+      ],
+      [
+        "Kindle rank",
+        "#991 in Catholicism Self Help"
+      ],
+      [
+        "Amazon rating",
+        "5.0 ★ (1 review)"
+      ]
+    ],
+    "facts_note": "Amazon figures as of December 2026; ranks change daily."
   },
   {
     "slug": "alejandro-plascencia",
@@ -34,8 +77,26 @@
     "cover": "bk-crimson",
     "headline": "After disappointing publishers, a bilingual book on Amazon and his confidence back.",
     "summary": "Past experiences with the publishing industry had left Dr. Plascencia unsure who to trust. With Mike Wolford guiding him step by step, Surviving Me was published in both English and Spanish and is now on Amazon.",
-    "stats": [["2 languages", "English and Spanish editions"], ["Amazon", "available in both languages"], ["1 guide", "Mike Wolford, every step"]],
-    "services": ["Publishing", "English & Spanish editions", "Amazon distribution", "Dedicated project manager"],
+    "stats": [
+      [
+        "2 languages",
+        "English and Spanish editions"
+      ],
+      [
+        "Amazon",
+        "available in both languages"
+      ],
+      [
+        "1 guide",
+        "Mike Wolford, every step"
+      ]
+    ],
+    "services": [
+      "Publishing",
+      "English & Spanish editions",
+      "Amazon distribution",
+      "Dedicated project manager"
+    ],
     "challenge": "He had disappointing experiences with the publishing industry before. They made him lose confidence in the process, and he wasn't sure who he could trust to bring his book to life.",
     "approach": [
       "Mike Wolford guided him through every step and answered his questions as they came up.",
@@ -59,8 +120,26 @@
     "cover": "bk-gold",
     "headline": "A finished book in his hands, and a reader gift package for Christmas.",
     "summary": "Charles had a book to write and needed someone to help him see it through. Mike Wolford coached him, gave him pointers and kept him accountable until Jesus: A Gospel Narrative was published, complete with an author gift package built around its cover.",
-    "stats": [["Published", "Jesus: A Gospel Narrative"], ["Gift set", "notebook, pen and keychain"], ["1 coach", "Mike Wolford, start to finish"]],
-    "services": ["Publishing", "Cover design", "Author coaching", "Author gift package"],
+    "stats": [
+      [
+        "Published",
+        "Jesus: A Gospel Narrative"
+      ],
+      [
+        "Gift set",
+        "notebook, pen and keychain"
+      ],
+      [
+        "1 coach",
+        "Mike Wolford, start to finish"
+      ]
+    ],
+    "services": [
+      "Publishing",
+      "Cover design",
+      "Author coaching",
+      "Author gift package"
+    ],
     "challenge": "Writing a book is a long road, and Charles says he probably would never have finished it on his own.",
     "approach": [
       "Mike Wolford stayed with him throughout the entire process.",
@@ -85,8 +164,25 @@
     "cover": "bk-ink",
     "headline": "A returning author who keeps publishing with Zeal: two books so far, more on the way.",
     "summary": "SherAnne has worked with Sam Taylor at Zeal Publishers over several months. Her fourth book, a second edition of her creative non-fiction and other writings, is out, another is due soon, and more are in preparation.",
-    "stats": [["2 books", "published with Zeal so far"], ["4th book", "a second edition"], ["More coming", "several books in preparation"]],
-    "services": ["Publishing", "Second edition", "Ongoing multi-book support"],
+    "stats": [
+      [
+        "2 books",
+        "published with Zeal so far"
+      ],
+      [
+        "4th book",
+        "a second edition"
+      ],
+      [
+        "More coming",
+        "several books in preparation"
+      ]
+    ],
+    "services": [
+      "Publishing",
+      "Second edition",
+      "Ongoing multi-book support"
+    ],
     "challenge": "An experienced author with several books, SherAnne wanted a publishing partner she could keep working with, book after book.",
     "approach": [
       "She has worked with Sam Taylor and Zeal Publishers over a couple of months.",

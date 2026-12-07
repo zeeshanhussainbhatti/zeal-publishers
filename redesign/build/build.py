@@ -957,11 +957,20 @@ def render_case_index(path):
     body = f'<section class="sec"><div class="wrap"><div class="cs-grid">{cards}</div></div></section>'
     return assemble(head_shell(title, desc, path, ld), path, hero + body + REVIEWS + cta_section(path, {"form_type": "case_study_consult"}))
 
+def cs_facts(c):
+    if not c.get("facts"):
+        return ""
+    rows = "".join(f"<dt>{esc(k)}</dt><dd>{esc(v)}</dd>" for k, v in c["facts"])
+    link = f' <a href="{esc(c["amazon"])}" target="_blank" rel="noopener">View on Amazon</a>' if c.get("amazon") else ""
+    return f'<dl class="cs-facts">{rows}</dl><p class="fine-print">{esc(c.get("facts_note", ""))}{link}</p>'
+
 def render_case(c):
     path = f"/case-studies/{c['slug']}"
     stats = "".join(f"<div><b>{esc(v)}</b><span>{esc(k)}</span></div>" for v, k in c["stats"])
     right = f'<div class="cs-hero-book" aria-hidden="true"><div class="bk-bob">{cs_book(c, 210, 300, 44)}</div></div>'
     extra = f'<p class="cs-author">{esc(c["name"])} · <i>{esc(c["book"])}</i></p>'
+    if c.get("amazon"):
+        extra += f'<p style="margin-top:16px"><a class="btn btn-ghost" href="{esc(c["amazon"])}" target="_blank" rel="noopener">See the book on Amazon {ico("arrow")}</a></p>'
     hero = page_hero([("Home", "/"), ("Case studies", "/case-studies"), (c["name"], None)], "Case study · " + c["genre"], esc(c["headline"]), esc(c["summary"]), extra, right, path=path)
     quotes = "".join(f'<blockquote class="cs-q"><p>&ldquo;{esc(q)}&rdquo;</p><cite>{esc(c["name"])}</cite></blockquote>' for q in c["quotes"])
     steps = "".join(f"<li>{esc(s)}</li>" for s in c["approach"])
@@ -973,7 +982,7 @@ def render_case(c):
   <div class="content">
     <span class="eyebrow">The starting point</span><h2 id="challenge">Where {esc(c["name"].split()[-1] if c["name"].startswith("Dr.") else c["name"].split()[0])} started</h2><p>{esc(c["challenge"])}</p>
     <span class="eyebrow">What we did</span><h2 id="approach">How Zeal helped</h2><ol class="cs-steps">{steps}</ol>
-    <span class="eyebrow">The result</span><h2 id="result">Where the book is now</h2><p>{esc(c["result"])}</p>
+    <span class="eyebrow">The result</span><h2 id="result">Where the book is now</h2><p>{esc(c["result"])}</p>{cs_facts(c)}
     <div class="cs-pull"><p>&ldquo;{esc(c["pull"])}&rdquo;</p><span>{esc(c["name"])}</span></div>
     <h2 id="words">In {esc(c["name"].split()[0] if not c["name"].startswith("Dr.") else c["name"])}'s own words</h2>
     <div class="cs-quotes">{quotes}</div>
@@ -984,7 +993,7 @@ def render_case(c):
     title = f"{c['name']}: {c['book'].split('(')[0].strip()} | Zeal Publishers Case Study"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": c["headline"], "description": c["summary"], "url": SITE + path,
-         "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "about": {"@type": "Book", "name": c["book"], "author": {"@type": "Person", "name": c["name"]}},
+         "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "about": {"@type": "Book", "name": c["book"], "author": {"@type": "Person", "name": c["name"]}, "publisher": {"@id": SITE + "/#org"}, **({"url": c["amazon"], "sameAs": c["amazon"]} if c.get("amazon") else {})},
          "image": f"{SITE}/media/case-studies/{c['slug']}.jpg"},
         {"@type": "VideoObject", "name": f"{c['name']} on publishing {c['book']} with Zeal Publishers", "description": c["summary"],
          "thumbnailUrl": f"{SITE}/media/case-studies/{c['slug']}.jpg", "contentUrl": f"{SITE}/media/case-studies/{c['slug']}.mp4",
