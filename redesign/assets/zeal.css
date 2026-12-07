@@ -614,3 +614,81 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 .rv .who>span:last-child>span{display:block;font-size:.8rem;color:var(--zp-muted)}
 .rv.hl .who>span:last-child>span{color:var(--zp-muted-d)}
 .rv.hl .who b{color:#fff}
+
+/* =====================================================================
+   3D layer: real six-faced books, pointer parallax, card tilt
+   ===================================================================== */
+.bk3d{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateX(var(--bx,8deg)) rotateY(var(--by,-32deg));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bk-face{position:absolute;left:50%;top:50%;backface-visibility:hidden}
+.bk-front{width:var(--w);height:var(--h);transform:translate(-50%,-50%) translateZ(calc(var(--d)/2));border-radius:3px 8px 8px 3px;overflow:hidden;background:var(--bk-cover);box-shadow:inset 7px 0 10px -4px rgba(0,0,0,.55),inset -1px 0 0 rgba(255,255,255,.12);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--w)*.12) calc(var(--w)*.11);color:#fff}
+.bk-front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.16) 50%,transparent 62%);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+.bk-front::before{content:"";position:absolute;inset:calc(var(--w)*.05);border:1px solid var(--bk-line,rgba(230,201,127,.45));border-radius:3px;pointer-events:none}
+.bk-back{width:var(--w);height:var(--h);transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--d)/2));background:var(--bk-cover);border-radius:8px 3px 3px 8px}
+.bk-spine{width:var(--d);height:var(--h);transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--w)/2));background:var(--bk-spine);display:grid;place-items:center;border-radius:3px}
+.bk-spine span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--zp-serif);font-size:calc(var(--d)*.32);letter-spacing:.12em;color:var(--bk-ink,#e6c97f);white-space:nowrap;max-height:85%;overflow:hidden}
+.bk-edge{width:calc(var(--d) - 4px);height:calc(var(--h) - 10px);transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--w)/2 - 5px));background:repeating-linear-gradient(90deg,#f4ecdc 0 2px,#dccfb3 2px 3px)}
+.bk-top,.bk-bottom{width:calc(var(--w) - 8px);height:calc(var(--d) - 4px);background:repeating-linear-gradient(0deg,#f4ecdc 0 2px,#dccfb3 2px 3px)}
+.bk-top{transform:translate(-50%,-50%) translateX(-2px) rotateX(90deg) translateZ(calc(var(--h)/2 - 5px))}
+.bk-bottom{transform:translate(-50%,-50%) translateX(-2px) rotateX(-90deg) translateZ(calc(var(--h)/2 - 5px))}
+.bk-ink{--bk-cover:linear-gradient(160deg,#22305a 0%,#121a33 55%,#0a0f1f 100%);--bk-spine:linear-gradient(90deg,#070b16,#18223f 60%,#0d1426)}
+.bk-gold{--bk-cover:linear-gradient(150deg,#f0d58f 0%,#c9a24a 45%,#9c7a2c 100%);--bk-spine:linear-gradient(90deg,#7d5f1f,#c9a24a 60%,#a5822f);--bk-line:rgba(13,19,34,.35);--bk-ink:#0d1322}
+.bk-gold .bk-front{color:var(--zp-ink)}
+.bk-crimson{--bk-cover:linear-gradient(160deg,#9c3a30 0%,#6e221c 55%,#4a1511 100%);--bk-spine:linear-gradient(90deg,#3a0f0c,#7a2a22 60%,#541813)}
+.bk-k{font-size:calc(var(--w)*.04);letter-spacing:.28em;text-transform:uppercase;color:var(--bk-ink,#e6c97f);position:relative}
+.bk-t{font-family:var(--zp-serif);font-size:calc(var(--w)*.13);line-height:1.02;position:relative;text-wrap:balance}
+.bk-t i{color:var(--bk-ink,#e6c97f);font-weight:400}
+.bk-gold .bk-t i{color:#5a3f0c}
+.bk-a{display:flex;justify-content:space-between;align-items:flex-end;font-size:calc(var(--w)*.038);letter-spacing:.22em;text-transform:uppercase;opacity:.85;position:relative}
+.bk-a svg{width:calc(var(--w)*.13);height:calc(var(--w)*.13);color:var(--bk-ink,#e6c97f)}
+
+/* homepage hero scene */
+.stage{perspective:1600px}
+.scene{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--mx,0)*14deg)) rotateX(calc(var(--my,0)*-10deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.bk-float{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.bk-bob{transform-style:preserve-3d;animation:bob3d 8s ease-in-out infinite}
+@keyframes bob3d{0%,100%{transform:translateY(0) rotateZ(0)}50%{transform:translateY(-16px) rotateZ(-1.2deg)}}
+.bk-float.b1{transform:translate(-56%,-50%) translateZ(40px)}
+.bk-float.b2{transform:translate(14%,-70%) translateZ(-140px)}
+.bk-float.b2 .bk-bob{animation-delay:-3s}
+.bk-float.b2 .bk3d{--by:-18deg;--bx:4deg}
+.bk-shadow{position:absolute;left:50%;bottom:22px;width:300px;height:40px;transform:translateX(-55%) rotateX(80deg);background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);filter:blur(6px)}
+.scene .float-card{animation-name:bob2;transform:translateZ(110px)}
+.scene .fc2{transform:translateZ(150px)}
+@keyframes bob2{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* package editions */
+.pk-book{height:150px;display:grid;place-items:center;perspective:800px;margin:-8px 0 2px}
+.pk-book .bk3d{--by:-30deg;--bx:10deg}
+.pk:hover .pk-book .bk3d{--by:-6deg;--bx:2deg}
+
+/* inner page hero book */
+.hero-book{display:grid;place-items:center;perspective:1400px;min-height:360px}
+.hero-book .bk3d{--by:-28deg;--bx:9deg}
+.page-hero:hover .hero-book .bk3d{--by:-16deg}
+.hero-book .bk-bob{animation-duration:9s}
+
+/* card tilt (added by zeal.js on mouse devices) */
+.tilt.tilt.tilt{position:relative;transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1));transition:transform .2s ease-out,box-shadow .25s,border-color .25s;will-change:transform}
+.tilt.tilt.tilt:hover{--lift:-4px}
+.pk.feat.tilt{--sc:1.03}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),rgba(230,201,127,.22),transparent 45%);opacity:0;transition:opacity .3s}
+.tilt:hover::after{opacity:1}
+
+/* 3D scroll reveal */
+.rv-on .reveal{transform:perspective(1200px) translateY(30px) rotateX(9deg);transform-origin:50% 0}
+
+@media (max-width:900px){
+  .hero-book{display:none}
+  .ph-grid.has-book{grid-template-columns:1fr}
+  .scene{transform:none}
+  .pk.feat.tilt{--sc:1}
+}
+@media (max-width:600px){
+  .scene{scale:.8}
+  .bk-float.b2{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene{transform:none!important}
+  .bk3d{transition:none}
+}
+@media (max-width:900px){.rv-on .reveal{transform:translateY(24px)}.rv-on .reveal.in{transform:none}}

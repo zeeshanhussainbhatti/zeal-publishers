@@ -433,10 +433,30 @@ def quick_quote(path, hidden):
 
 TRUST = f"""<ul class="trust-row"><li>{ico('check')}<b>100%</b>&nbsp;rights yours</li><li>{ico('check')}Unlimited revisions</li><li>{ico('check')}ISBN &amp; barcode included</li><li>{ico('check')}<b>5.0</b>&nbsp;on Google</li></ul>"""
 
+def hero_book(h1_html, kicker, path):
+    """A 3D book whose cover carries the page title (decorative)."""
+    plain = re.sub(r"<[^>]+>", "", h1_html)
+    plain = html.unescape(plain).strip()
+    words, t = plain.split(), ""
+    for w in words:
+        if len(t) + len(w) > 46:
+            t += "…"; break
+        t += (" " if t else "") + w
+    variant = ["bk-ink", "bk-crimson", "bk-gold"][sum(map(ord, path)) % 3]
+    size = 15 if len(t) < 28 else (12 if len(t) < 40 else 10.5)
+    k = esc((kicker or "Zeal Publishers").split("·")[0].strip())
+    return f"""<div class="hero-book" aria-hidden="true"><div class="bk-bob"><div class="bk3d {variant}" style="--w:220px;--h:316px;--d:42px">
+      <div class="bk-face bk-front"><div class="bk-k">{k}</div><div class="bk-t" style="font-size:{size * 2.2:.0f}px">{esc(t)}</div><div class="bk-a"><span>Zeal Publishers</span><svg><use href="#i-quill"/></svg></div></div>
+      <div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>{esc(t[:30].upper())}</span></div>
+      <div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div>
+    </div></div></div>"""
+
 def page_hero(crumbs, eyebrow, h1, lede="", extra="", right="", ctas=True, path="/"):
     src = (path.strip("/") or "home").replace("/", "-")
     cta = f"""<div class="hero-ctas"><a class="btn btn-gold" href="/contact?src={esc(src)}">Book a free 15-minute call {ico('arrow')}</a><a class="btn btn-ghost" href="tel:+16094934557">{ico('phone')} +1 (609) 493-4557</a></div>""" if ctas else ""
-    grid = "ph-grid" + ("" if right else " solo")
+    if not right:
+        right = hero_book(h1, eyebrow, path)
+    grid = "ph-grid" + (" has-book" if 'class="hero-book"' in right else "")
     return f"""<section class="page-hero dark">
   <div class="wrap">
     {crumbs_html(crumbs)}
