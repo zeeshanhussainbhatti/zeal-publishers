@@ -100,6 +100,12 @@ KEEP_FORMS = {"/community"}  # pages whose own (non-/inbound) forms are kept, re
 
 esc = html.escape
 
+import hashlib
+def asset(path):
+    """URL with a content hash, so browsers fetch the new file whenever it changes."""
+    h = hashlib.md5(open(os.path.join(ROOT, path.lstrip("/")), "rb").read()).hexdigest()[:10]
+    return f"{path}?v={h}"
+
 def ico(name, cls=""):
     return f'<svg{(" class=%s" % cls) if cls else ""}><use href="#i-{name}"/></svg>'
 
@@ -143,7 +149,7 @@ def head(soup, path, legacy=False, own_ld=None):
         css.append(f"<style>{imps}</style>")
         if inline:
             css.append(f"<style>@layer zlegacy{{{inline}}}</style>")
-    css.append('<link rel="stylesheet" href="/assets/legacy-theme.css">')
+    css.append(f'<link rel="stylesheet" href="{asset("/assets/legacy-theme.css")}">')
     ld = own_ld if own_ld is not None else "\n".join(str(s) for s in soup.find_all("script", type="application/ld+json"))
     return f"""<!DOCTYPE html>
 <html lang="en"{' class="js"' if legacy else ''}>
@@ -160,7 +166,7 @@ def head(soup, path, legacy=False, own_ld=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 {chr(10).join(css)}
-<link rel="stylesheet" href="/assets/zeal.css">
+<link rel="stylesheet" href="{asset("/assets/zeal.css")}">
 {ld}
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-PL9TRDJB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","GT-PL9TRDJB");</script>
@@ -181,7 +187,7 @@ def chat_scripts(soup):
                      if not s.get("src") and "data-chat" in (s.string or ""))
 
 def foot(soup, legacy=False):
-    out = [FOOTER, DOCK, '<script src="/assets/zeal.js" defer></script>']
+    out = [FOOTER, DOCK, f'<script src="{asset("/assets/zeal.js")}" defer></script>']
     out += ['<script src="%s" defer></script>' % s for s in COMMON_SRC]
     if legacy:
         # original page scripts, in order (tool data + engines + chat loaders)
