@@ -706,3 +706,40 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 .q-book .bk-k,.q-book .bk-t,.q-book .bk-a span{visibility:hidden}
 .q-book .bk-a{justify-content:flex-end}
 .q-book .bk-a svg{width:42px;height:42px}
+
+/* 3D stage objects (numbered process cards) */
+.cards.numbered.n4 .card,.cards.numbered.n5 .card{padding-top:26px}
+.cards.numbered.n4 .card::before,.cards.numbered.n5 .card::before{top:18px;left:18px;z-index:2;background:var(--zp-card)}
+.st-obj{height:132px;display:grid;place-items:center;perspective:700px;margin:0 -8px 12px;border-radius:14px;background:radial-gradient(120% 90% at 50% 100%,rgba(201,162,74,.16),transparent 65%),var(--zp-paper);border:1px solid var(--zp-paper-2)}
+.sec.alt .st-obj{background:radial-gradient(120% 90% at 50% 100%,rgba(201,162,74,.16),transparent 65%),#fbf8f1}
+.st-scene{position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.st-scene.iso{width:74px;height:96px;transform:rotateX(58deg) rotateZ(-34deg)}
+.card:hover .st-scene.iso{transform:rotateX(48deg) rotateZ(-18deg) translateZ(8px)}
+.st-scene .sh{position:absolute;inset:0;background:#fffdf7;border:1px solid #e3d6bd;border-radius:2px;transform:translateZ(calc(var(--i)*3px));box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.st-scene .sh:last-child{background:#fffdf7 repeating-linear-gradient(180deg,transparent 0 9px,#e9dfcc 9px 10px) 10px 14px/54px 66px no-repeat}
+.st-scene .sh.marked{background:#fffdf7 repeating-linear-gradient(180deg,transparent 0 9px,#e9dfcc 9px 10px) 10px 14px/54px 66px no-repeat}
+.st-scene .sh.marked::after{content:"";position:absolute;left:14px;top:30px;width:40px;height:16px;border:2px solid #b8382c;border-radius:50%;transform:rotate(-8deg)}
+.st-scene .sh.marked::before{content:"";position:absolute;left:12px;top:58px;width:46px;height:2px;background:#b8382c}
+.st-scene .sh.coverlid{background:linear-gradient(160deg,#22305a,#0a0f1f);border-color:#0a0f1f;box-shadow:inset 0 0 0 5px #0a0f1f,inset 0 0 0 6px rgba(230,201,127,.5)}
+.st-scene .sh.coverlid::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid rgba(230,201,127,.7);border-radius:50%}
+.st-book .st-scene .bk3d{--by:-30deg;--bx:8deg}
+.card:hover .st-book .st-scene .bk3d{--by:-8deg}
+.st-shelf .st-scene{display:flex;align-items:flex-end;gap:6px;padding-bottom:6px;border-bottom:3px solid #8a6a22}
+.st-shelf .bk3d{--by:-62deg;--bx:0deg}
+.st-shelf .bk3d:nth-child(2){--by:-70deg}
+.card:hover .st-shelf .bk3d{--by:-40deg}
+@media (min-width:1101px){.cards.numbered.n5{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.st-scene{transition:none}}
+
+/* Ghostwriting Plan widget: option cards in the new style */
+.gw-cards{gap:12px!important}
+.gw-card{border:1.5px solid var(--zp-paper-2)!important;border-radius:14px!important;background:var(--zp-paper)!important;padding:16px 18px!important;min-height:70px!important;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s!important;position:relative}
+.gw-card::after{content:"→";position:absolute;right:16px;top:50%;transform:translate(-4px,-50%);opacity:0;color:var(--zp-gold-ink);transition:.2s}
+.gw-card:hover{border-color:var(--zp-gold)!important;background:#fff!important;transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(13,19,34,.45)}
+.gw-card:hover::after{opacity:1;transform:translate(0,-50%)}
+.gw-card.is-on{background:var(--zp-ink)!important;border-color:var(--zp-ink)!important;color:#fff!important;box-shadow:0 16px 34px -16px rgba(13,19,34,.6)}
+.gw-card.is-on::after{content:"✓";opacity:1;color:var(--zp-gold-2);transform:translate(0,-50%)}
+.gw-q{border-radius:22px!important;box-shadow:0 30px 60px -34px rgba(13,19,34,.45)!important;border:1px solid var(--zp-paper-2)!important}
+
+/* hero text stays light even where legacy CSS colours headings */
+.page-hero h1,.page-hero h2{color:#fff}

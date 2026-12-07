@@ -262,6 +262,19 @@ def attrs_str(t):
         a.append(' loading="lazy" decoding="async"')
     return "".join(a)
 
+def stage_obj(kind):
+    """Decorative 3D object for a process stage (pure CSS)."""
+    sheets = lambda n, cls="": "".join(f'<i class="sh {cls}" style="--i:{i}"></i>' for i in range(n))
+    inner = {
+        "paper": sheets(6),
+        "edit": sheets(3) + '<i class="sh marked" style="--i:3"></i>',
+        "cover": sheets(5) + '<i class="sh coverlid" style="--i:5"></i>',
+        "book": '<div class="bk3d bk-ink" style="--w:66px;--h:94px;--d:18px"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div><div class="bk-face bk-spine"></div><div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div></div>',
+        "shelf": "".join(f'<div class="bk3d {c}" style="--w:38px;--h:{h}px;--d:14px"><div class="bk-face bk-front"></div><div class="bk-face bk-back"></div><div class="bk-face bk-spine"></div><div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div></div>' for c, h in (("bk-crimson", 74), ("bk-ink", 86), ("bk-gold", 80))),
+    }[kind]
+    flat = kind in ("paper", "edit", "cover")
+    return f'<div class="st-obj st-{kind}" aria-hidden="true"><div class="st-scene{" iso" if flat else ""}">{inner}</div></div>'
+
 class R:
     """Renders cleaned HTML from a source subtree."""
     def __init__(self, cards=True, keep_forms=False, ids=None):
@@ -349,6 +362,11 @@ class R:
                 body = re.sub(r"</?a\b[^>]*>", "", body)
             out.append(f'<li class="card">{"<h3>" + ttl + "</h3>" if ttl else ""}{body}{cover}</li>')
         num = " numbered" if t.name == "ol" else ""
+        if num and len(out) in (4, 5):
+            # a small 3D object per stage: the book's journey from pages to shelf
+            kinds = ["paper", "cover", "book", "shelf"] if len(out) == 4 else ["paper", "edit", "cover", "book", "shelf"]
+            out = [o.replace('<li class="card">', f'<li class="card">{stage_obj(k)}', 1) for o, k in zip(out, kinds)]
+            num += f" n{len(out)}"
         return f'<ul class="cards{num}">{"".join(out)}</ul>'
 
     def form(self, f):
@@ -414,6 +432,7 @@ def get_crumbs(scope, fallback):
 def inline_html(t):
     """Inner HTML of a heading, keeping only <em>/<i>/<br>."""
     s = "".join(str(c) for c in t.children)
+    s = re.sub(r"(?<=[^\s>])(<(?:span|em|i)\b)", r" \1", s)  # keep a space between title parts
     s = re.sub(r"<(/?)(?:em|i)\b[^>]*>", r"<\1em>", s)
     s = re.sub(r"<br\s*/?>", " ", s)
     s = re.sub(r"<(?!/?em>)[^>]+>", "", s)
@@ -441,7 +460,9 @@ TRUST = f"""<ul class="trust-row"><li>{ico('check')}<b>100%</b>&nbsp;rights your
 
 def hero_book(h1_html, kicker, path, cls="hero-book", w=220, h=316, d=42):
     """A 3D book whose cover carries the page title (decorative)."""
-    plain = re.sub(r"<[^>]+>", "", h1_html)
+    head = h1_html.split("<em>")[0]
+    src_title = head if len(re.sub(r"<[^>]+>", "", head).strip()) >= 8 else h1_html
+    plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", src_title))
     plain = html.unescape(plain).strip()
     words, t = plain.split(), ""
     for word in words:
@@ -463,7 +484,10 @@ def with_book(card, title, kicker, path):
 
 def page_hero(crumbs, eyebrow, h1, lede="", extra="", right="", ctas=True, path="/"):
     src = (path.strip("/") or "home").replace("/", "-")
-    cta = f"""<div class="hero-ctas"><a class="btn btn-gold" href="/contact?src={esc(src)}">Book a free 15-minute call {ico('arrow')}</a><a class="btn btn-ghost" href="tel:+16094934557">{ico('phone')} +1 (609) 493-4557</a></div>""" if ctas else ""
+    if isinstance(ctas, str):
+        cta = ctas
+    else:
+        cta = f"""<div class="hero-ctas"><a class="btn btn-gold" href="/contact?src={esc(src)}">Book a free 15-minute call {ico('arrow')}</a><a class="btn btn-ghost" href="tel:+16094934557">{ico('phone')} +1 (609) 493-4557</a></div>""" if ctas else ""
     if not right:
         right = hero_book(h1, eyebrow, path)
     elif 'class="qcard' in right:
@@ -880,15 +904,59 @@ def render_callme(soup, path):
 </section>"""
     return assemble(soup, path, hero + REVIEWS)
 
+# tool pages whose hero holds no part of the tool: the hero is swapped for the new design
+HERO_SWAP = {"/ghostwriting-services", "/ghostwriter-for-founders-ceos", "/ghostwriter-cost-calculator",
+             "/publishing-cost-estimator", "/free-manuscript-review", "/manuscript-health-check",
+             "/book-title-generator", "/write-first-chapter", "/draft-to-shelf", "/red-pen", "/first-line"}
+
+def legacy_hero(main, path):
+    h1 = main.find("h1")
+    sec = h1.find_parent(["section", "header"]) if h1 else None
+    if sec is None:
+        return ""
+    crumbs = get_crumbs(sec, [("Home", "/"), ("Free tools", "/tools"), (short_title(path), None)])
+    eb = None
+    for t in sec.find_all(class_=re.compile(r"eyebrow|kicker|__k\b|kick")):
+        tx = t.get_text(" ", strip=True)
+        if tx and len(tx) < 120 and t not in h1.parents:
+            eb = tx; break
+    lede, extra = "", ""
+    for p in sec.find_all("p"):
+        if p.find_parent("noscript") or p.find_parent(class_=re.compile("crumb|eyebrow|kicker|cap")) or (eb and p.get_text(" ", strip=True) == eb):
+            continue
+        tx = p.get_text(" ", strip=True)
+        if len(tx) < 40:
+            continue
+        if re.match(r"Short answer", tx):
+            extra += f'<div class="answer-box"><b>The short answer</b>{esc(re.sub(r"^Short answer:\s*", "", tx))}</div>'
+        elif not lede:
+            lede = esc(tx)
+        if lede and extra:
+            break
+    ul = sec.find("ul")
+    items = [li.get_text(" ", strip=True) for li in ul.find_all("li")] if ul else []
+    if items and all(len(i) < 110 for i in items):
+        extra += '<ul class="trust-row">' + "".join(f"<li>{ico('check')}{esc(i)}</li>" for i in items) + "</ul>"
+    else:
+        extra += TRUST
+    go = next((a for a in sec.find_all("a", href=True) if a["href"].startswith("#") and len(a.get_text(strip=True)) > 3), None)
+    label = esc(go.get_text(" ", strip=True)) if go else "Start now, it's free"
+    href = esc(go["href"]) if go else "#tool"
+    ctas = f'<div class="hero-ctas"><a class="btn btn-gold" href="{href}">{label} {ico("arrow")}</a><a class="btn btn-ghost" href="tel:+16094934557">{ico("phone")} +1 (609) 493-4557</a></div>'
+    title = inline_html(h1)
+    sec.decompose()
+    return page_hero(crumbs, eb or "Free tool · Zeal Publishers", title, lede, extra, ctas=ctas, path=path)
+
 def render_legacy(soup, path):
     main = soup.find("main")
+    hero = legacy_hero(main, path) if path in HERO_SWAP else ""
     inner = "".join(str(c) for c in main.children)
     for el in soup.body.find_all(recursive=False):
         if isinstance(el, Tag) and el.get("id") and el.name == "div" and el.find_parent("main") is None and "zc-" not in classes(el) and el.get("id") not in ("main",):
             if el.find_previous("main") is not None:
                 inner += str(el)  # floating widgets that live outside <main> (e.g. #gw-mini)
     inner = inner.replace(SITE + "/", "/")
-    return assemble(soup, path, f'<div class="legacy">{inner}</div>', legacy=True)
+    return assemble(soup, path, f'{hero}<div class="legacy" id="tool">{inner}</div>', legacy=True)
 
 # ---------------------------------------------------------------- main
 def route(path):

@@ -27,7 +27,7 @@
 <style>@layer zbase, zlegacy;</style>
 <style>@import url("/static/zeal/tokens.css?v=1796446483") layer(zlegacy);@import url("/static/zeal/base.css?v=1796446483") layer(zlegacy);@import url("/static/zeal/components.css?v=1796446483") layer(zlegacy);@import url("/static/zeal/site.css?v=1796446483") layer(zlegacy);@import url("/static/zeal/gwc.css?v=1796446483") layer(zlegacy);</style>
 <link rel="stylesheet" href="/assets/legacy-theme.css?v=ee937fcb22">
-<link rel="stylesheet" href="/assets/zeal.css?v=268dec7498">
+<link rel="stylesheet" href="/assets/zeal.css?v=5a915d6303">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@id": "https://www.zealpublishers.com/#org", "@type": ["Organization", "ProfessionalService"], "address": {"@type": "PostalAddress", "addressCountry": "US", "addressLocality": "Freehold Township", "addressRegion": "NJ", "postalCode": "07728", "streetAddress": "581 Turtle Hollow Dr"}, "areaServed": {"@type": "Country", "name": "United States"}, "contactPoint": {"@type": "ContactPoint", "areaServed": "US", "availableLanguage": "en", "contactType": "customer service", "telephone": "+1-609-493-4557"}, "email": "support@zealpublishers.com", "image": "https://www.zealpublishers.com/static/brand/icon-512.png", "knowsAbout": ["book publishing", "ghostwriting", "book editing", "self publishing", "book cover design", "audiobook production", "book marketing"], "logo": "https://www.zealpublishers.com/static/brand/icon-512.png", "name": "Zeal Publishers", "sameAs": ["https://www.facebook.com/zealpublishers", "https://www.instagram.com/zealpublishers/", "https://www.linkedin.com/company/zeal-publishers/"], "telephone": "+1-609-493-4557", "url": "https://www.zealpublishers.com/"}
 </script>
@@ -111,24 +111,27 @@
   </div>
 </header>
 <main id="main">
-<div class="legacy">
+<section class="page-hero dark">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/tools">Tools &amp; Games</a><span class="sep">/</span><span aria-current="page">Ghostwriter cost calculator</span></nav>
+    <div class="ph-grid has-book">
+      <div>
+        <span class="eyebrow">Ghostwriter cost calculator · $7-$20 a page</span>
+        <h1>How much does a ghostwriter cost? <em>Work it out for your book.</em></h1>
+        <p class="lead">Zeal ghostwriting is priced per manuscript page, from $7 to $20. Set your book’s length, research, interviews and revision rounds to see your price. Then add your own numbers to see when the book pays for itself.</p>
+        <ul class="trust-row"><li><svg><use href="#i-check"/></svg>Zeal’s own per-page price, explained in our cost guide</li><li><svg><use href="#i-check"/></svg>Your payback, on your own numbers</li><li><svg><use href="#i-check"/></svg>Exact quote after a free 15-minute call</li></ul>
+        <div class="hero-ctas"><a class="btn btn-gold" href="#tool">Start now, it's free <svg><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="tel:+16094934557"><svg><use href="#i-phone"/></svg> +1 (609) 493-4557</a></div>
+      </div>
+      <div class="hero-book" aria-hidden="true"><div class="bk-bob"><div class="bk3d bk-ink" style="--w:220px;--h:316px;--d:42px">
+      <div class="bk-face bk-front"><div class="bk-k">Ghostwriter cost calculator</div><div class="bk-t" style="font-size:26px">How much does a ghostwriter cost?</div><div class="bk-a"><span>Zeal Publishers</span><svg><use href="#i-quill"/></svg></div></div>
+      <div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>HOW MUCH DOES A GHOSTWRITER CO</span></div>
+      <div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div>
+    </div></div></div>
+    </div>
+  </div>
+</section><div class="legacy" id="tool">
 <script id="gw-data" type="application/json">{"base_cents": 700, "callback_confirmation": "Your call request is in. A publisher will ring you on {phone} as soon as one is free.", "confirmed_by_owner": true, "default_type": "founder", "interviews": [{"cents": 0, "label": "2", "rate_add": "$0", "sessions": 2}, {"cents": 100, "label": "4", "rate_add": "$1", "sessions": 4}, {"cents": 200, "label": "6", "rate_add": "$2", "sessions": 6}, {"cents": 300, "label": "8", "rate_add": "$3", "sessions": 8}, {"cents": 400, "label": "10", "rate_add": "$4", "sessions": 10}, {"cents": 500, "label": "12+", "rate_add": "$5", "sessions": 12}], "max_pages": 800, "max_rate": 20, "min_pages": 30, "min_rate": 7, "page_step": 10, "page_words": 250, "professions": [{"key": "coach", "label": "Coach", "unit": "client", "value_label": "Value of one new coaching client ($)"}, {"key": "consultant", "label": "Consultant", "unit": "engagement", "value_label": "Value of one consulting engagement ($)"}, {"key": "founder", "label": "Founder / CEO", "unit": "deal", "value_label": "Value of one new customer or deal ($)"}, {"key": "executive", "label": "Executive", "unit": "deal", "value_label": "Value of one advisory role or deal ($)"}, {"key": "speaker", "label": "Speaker", "unit": "booking", "value_label": "One speaking fee ($)"}, {"key": "memoir", "label": "Memoir / legacy", "note": "Most memoirs are written for family and legacy, not payback. Leave this half blank if that\u0027s you.", "unit": "client", "value_label": "Value of one client or booking, if any ($)"}, {"key": "other", "label": "Something else", "unit": "client", "value_label": "Value of one new client ($)"}], "research": [{"cents": 0, "key": "light", "label": "Light", "note": "Light research: the book is built from your own knowledge and material.", "rate_add": "$0"}, {"cents": 200, "key": "standard", "label": "Standard", "note": "Standard research: some checking of facts, dates and sources.", "rate_add": "$2"}, {"cents": 400, "key": "deep", "label": "Deep", "note": "Deep research: archives, third-party interviews and fact-checking.", "rate_add": "$4"}], "revisions": [{"cents": 0, "note": "Two revision rounds: the leanest path to a finished draft.", "rate_add": "$0", "rounds": 2}, {"cents": 100, "note": "Four revision rounds: the usual rhythm of feedback and rewrite.", "rate_add": "$1", "rounds": 4}, {"cents": 250, "note": "Six revision rounds: more passes, more of the writer\u0027s time.", "rate_add": "$2.50", "rounds": 6}, {"cents": 400, "note": "Eight revision rounds: a long feedback loop, priced in.", "rate_add": "$4", "rounds": 8}], "round_to": 10, "source_label": "our ghostwriting cost guide", "source_url": "/blog/ghostwriter-cost", "timelines": [{"key": "standard", "label": "Standard", "note": "Standard timeline: most books take about 3-6 months to a finished manuscript."}, {"key": "rush", "label": "Rush", "note": "Rush: a compressed schedule. Tell us your date on the call and we will plan the work around it."}], "types": [{"cover": "ebook", "key": "ebook", "kicker": "A field guide", "label": "Short business e-book / lead magnet", "max_pages": 80, "max_price": 1600, "max_words": 20000, "min_pages": 40, "min_price": 280, "min_words": 10000, "pages": 60, "sessions": 4, "short": "Short e-book"}, {"cover": "founder", "key": "founder", "kicker": "A founder\u0027s story", "label": "Founder story / personal brand book", "max_pages": 200, "max_price": 4000, "max_words": 50000, "min_pages": 120, "min_price": 840, "min_words": 30000, "pages": 160, "sessions": 8, "short": "Founder story"}, {"cover": "memoir", "key": "memoir", "kicker": "A memoir", "label": "Full memoir", "max_pages": 320, "max_price": 6400, "max_words": 80000, "min_pages": 200, "min_price": 1400, "min_words": 50000, "pages": 260, "sessions": 12, "short": "Memoir"}, {"cover": "company", "key": "company", "kicker": "Our story", "label": "Company-profile / thought-leadership book", "max_pages": 280, "max_price": 5600, "max_words": 70000, "min_pages": 160, "min_price": 1120, "min_words": 40000, "pages": 220, "sessions": 10, "short": "Company book"}, {"cover": "research", "key": "research", "kicker": "A researched account", "label": "Deeply researched non-fiction (multiple sources, interviews, fact-checking)", "max_pages": 360, "max_price": 7200, "max_words": 90000, "min_pages": 240, "min_price": 1680, "min_words": 60000, "pages": 300, "sessions": 12, "short": "Researched non-fiction"}]}</script>
-<section aria-labelledby="gw-h1" class="gw-hero">
-<div class="z-container">
-<nav aria-label="Breadcrumb" class="s-crumbs"><ol role="list"><li><a href="/">Home</a></li><li><a href="/tools">Tools &amp; Games</a></li><li aria-current="page">Ghostwriter cost calculator</li></ol></nav>
-<div class="gw-hero__in">
-<p class="z-eyebrow">Ghostwriter cost calculator · $7-$20 a page</p>
-<h1 class="gw-hero__title" id="gw-h1">How much does a ghostwriter cost? <em>Work it out for your book.</em></h1>
-<p class="z-lede gw-hero__lede">Zeal ghostwriting is priced per manuscript page, from $7 to $20. Set your book’s length, research, interviews and revision rounds to see your price. Then add your own numbers to see when the book pays for itself.</p>
-<ul class="s-proof" role="list">
-<li><svg aria-hidden="true" class="z-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 6.8"></path></svg>Zeal’s own per-page price, explained in our <a href="/blog/ghostwriter-cost">cost guide</a></li>
-<li><svg aria-hidden="true" class="z-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 6.8"></path></svg>Your payback, on your own numbers</li>
-<li><svg aria-hidden="true" class="z-icon" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 6.8"></path></svg>Exact quote after a free 15-minute call</li>
-</ul>
-</div>
-</div>
-<noscript><div class="z-container"><p class="gw-noscript">This calculator needs JavaScript. For a quote, call <a href="tel:+16094934557">+1 (609) 493-4557</a> or <a href="/contact?src=ghostwriter-cost">book a free 15-minute call</a>.</p></div></noscript>
-</section>
+
 <section aria-labelledby="cost-title" class="gw-cost" data-gw-zone="" data-mbar-hide="" id="cost">
 <div class="z-container">
 <div class="gw-spread">
