@@ -920,38 +920,3 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 }
 @media (max-width:420px){.cs-photo{width:210px}.cs-book3d .bk3d{--w:130px!important;--h:190px!important;--d:30px!important}}
 @media (prefers-reduced-motion:reduce){.cs-scene{transform:none}.cs-photo-play i{animation:none}}
-
-/* =====================================================================
-   Phones & tablets: calmer, everything inside the screen
-   ===================================================================== */
-@media (max-width:900px){
-  /* bottom bar: Call · Chat · Free call (the floating chat bubble is hidden) */
-  .mbar{grid-template-columns:1fr 1fr 1.3fr!important;gap:8px}
-  .mbar .btn{padding:12px 8px;font-size:.92rem;gap:6px}
-  .mbar .btn svg{width:16px;height:16px}
-  .zc-dock{display:none!important}
-  main>section,.sec{padding-top:60px;padding-bottom:60px}
-  .sec-head{margin-bottom:34px}
-
-  /* homepage hero: a closed book, centred, with the four cards in a grid under it */
-  .hero .stage{height:auto;perspective:1100px;margin-top:8px}
-  .hero .scene{position:relative;inset:auto;transform:none!important;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:330px}
-  .hero .bk-float.b1{position:absolute;left:50%;top:160px;transform:translate(-50%,-50%)!important;transition:none}
-  .hero .bk-float.b1 .bk3d{--w:190px!important;--h:276px!important;--d:38px!important}
-  .hero .bk-float.b2,.hero .open-hint{display:none}
-  .hero .bk-shadow{top:290px;bottom:auto;width:220px;transform:translateX(-50%) rotateX(80deg)}
-  .hero .scene .bk-open{--open:0!important;--leaf:0!important;--by:-26deg!important;--bx:6deg!important}
-  .hero .scene .float-card{position:static;transform:none!important;animation:none;margin:0!important;opacity:1!important;padding:12px;font-size:.78rem;gap:10px}
-  .hero .scene .float-card b{font-size:.86rem}
-  .hero .scene .float-card .ic{width:32px;height:32px}
-  .hero .scene .fc4 .tp-mini i{width:12px;height:12px;font-size:.5rem}
-}
-@media (max-width:360px){.hero .scene{grid-template-columns:1fr}}
-/* touch screens keep no "stuck" hover states */
-@media (hover:none){
-  .stage:hover .scene .bk-open{--open:0}
-  .tilt.tilt.tilt:hover{--lift:0px}
-}
-.mbar button.btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);cursor:pointer}
-.mbar button.btn svg{color:var(--zp-gold-2)}
-@media (max-width:900px){.hero .scene .fc2{display:flex!important}.hero .scene .fc4{flex-direction:column;align-items:flex-start;gap:6px}}
