@@ -1,0 +1,70 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "",
+  "outputDirectory": "redesign",
+  "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/inbound",
+      "destination": "https://www.zealpublishers.com/inbound"
+    },
+    {
+      "source": "/t/:path*",
+      "destination": "https://www.zealpublishers.com/t/:path*"
+    },
+    {
+      "source": "/chat/:path*",
+      "destination": "https://www.zealpublishers.com/chat/:path*"
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "https://www.zealpublishers.com/tools/:path*"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "https://www.zealpublishers.com/api/:path*"
+    },
+    {
+      "source": "/community/:path*",
+      "destination": "https://www.zealpublishers.com/community/:path*"
+    },
+    {
+      "source": "/vapi/:path*",
+      "destination": "https://www.zealpublishers.com/vapi/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/(assets|static)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
+}
