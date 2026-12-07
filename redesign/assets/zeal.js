@@ -113,7 +113,7 @@
 (function () {
   var d = document, scene = d.querySelector('.scene'), hero = d.querySelector('.hero');
   if (!scene || !hero) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (window.matchMedia && (matchMedia('(prefers-reduced-motion:reduce)').matches || matchMedia('(max-width:900px)').matches)) return;  // phones: the book stays closed
   var raf = 0;
   function update() {
     raf = 0;
