@@ -472,11 +472,19 @@ def hero_book(h1_html, kicker, path, cls="hero-book", w=220, h=316, d=42):
     variant = ["bk-ink", "bk-crimson", "bk-gold"][sum(map(ord, path)) % 3]
     size = (15 if len(t) < 28 else (12 if len(t) < 40 else 10.5)) * w / 220
     k = esc((kicker or "Zeal Publishers").split("·")[0].strip())
-    return f"""<div class="{cls}" aria-hidden="true"><div class="bk-bob"><div class="bk3d {variant}" style="--w:{w}px;--h:{h}px;--d:{d}px">
-      <div class="bk-face bk-front"><div class="bk-k">{k}</div><div class="bk-t" style="font-size:{size * 2.2:.0f}px">{esc(t)}</div><div class="bk-a"><span>Zeal Publishers</span><svg><use href="#i-quill"/></svg></div></div>
-      <div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>{esc(t[:30].upper())}</span></div>
-      <div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div>
+    front = f'<div class="bk-k">{k}</div><div class="bk-t" style="font-size:{size * 2.2:.0f}px">{esc(t)}</div><div class="bk-a"><span>Zeal Publishers</span><svg><use href="#i-quill"/></svg></div>'
+    shell = f'<div class="bk-face bk-back"></div><div class="bk-face bk-spine"><span>{esc(t[:30].upper())}</span></div><div class="bk-face bk-edge"></div><div class="bk-face bk-top"></div><div class="bk-face bk-bottom"></div>'
+    if cls != "hero-book":
+        return f"""<div class="{cls}" aria-hidden="true"><div class="bk-bob"><div class="bk3d {variant}" style="--w:{w}px;--h:{h}px;--d:{d}px">
+      <div class="bk-face bk-front">{front}</div>{shell}
     </div></div></div>"""
+    # hero books open on hover: cover, a title-page leaf, then a page with the call to action
+    return f"""<div class="{cls}" role="img" aria-label="Book: {esc(t)}"><div class="bk-bob"><div class="bk3d {variant} bk-open" style="--w:{w}px;--h:{h}px;--d:{d}px">
+      {shell}
+      <div class="bk-face bk-page bk-page1"><span class="pg-k">Free &middot; 15 minutes</span><span class="pg-t">Talk it through with a <i>publisher.</i></span><span class="pg-l"></span><span class="pg-l s"></span><span class="pg-l"></span><span class="pg-l s2"></span><span class="pg-cta">+1 (609) 493-4557</span><span class="pg-n">1</span></div>
+      <div class="bk-leaf"><div class="bk-page leaf-front"><span class="pg-k">{k}</span><span class="pg-t big" style="font-size:{size * 1.9:.0f}px">{esc(t)}</span><span class="pg-rule"></span><span class="pg-imp">Zeal Publishers</span></div><div class="bk-page leaf-back"><span class="pg-k">Notes</span><span class="pg-l"></span><span class="pg-l s"></span><span class="pg-l"></span><span class="pg-l"></span><span class="pg-l s2"></span></div></div>
+      <div class="bk-cover"><div class="bk-front">{front}</div><div class="bk-inside"><svg><use href="#i-quill"/></svg><span>Zeal Publishers</span></div></div>
+    </div></div><span class="open-tip">Hover to open</span></div>"""
 
 def with_book(card, title, kicker, path):
     """Puts a 3D book behind a form card, peeking out at the top right."""

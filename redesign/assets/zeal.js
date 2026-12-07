@@ -108,3 +108,27 @@
     el.addEventListener('pointerleave', function () { el.style.setProperty('--tx', '0deg'); el.style.setProperty('--ty', '0deg'); });
   });
 })();
+
+/* Homepage hero book opens as the page scrolls */
+(function () {
+  var d = document, scene = d.querySelector('.scene'), hero = d.querySelector('.hero');
+  if (!scene || !hero) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var raf = 0;
+  function update() {
+    raf = 0;
+    var r = hero.getBoundingClientRect();
+    var o = Math.min(1, Math.max(0, -r.top / (r.height * 0.38)));
+    scene.style.setProperty('--o', o.toFixed(3));
+    var hint = d.querySelector('.open-hint'); if (hint) hint.style.setProperty('--o', o.toFixed(3));
+  }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  update();
+})();
+
+/* Inner hero books: tap or Enter also opens them */
+document.querySelectorAll('.hero-book').forEach(function (b) {
+  b.setAttribute('tabindex', '0');
+  b.addEventListener('click', function () { b.classList.toggle('is-open'); });
+  b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.classList.toggle('is-open'); } });
+});

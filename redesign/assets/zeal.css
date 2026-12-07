@@ -743,3 +743,67 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 
 /* hero text stays light even where legacy CSS colours headings */
 .page-hero h1,.page-hero h2{color:#fff}
+
+/* =====================================================================
+   Opening book: cover + a turning leaf + first page
+   (homepage: driven by scroll; inner heroes: opens on hover)
+   ===================================================================== */
+.bk-open{--open:0;--leaf:0}
+.bk-open .bk-cover{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(calc(var(--d)/2 + 1px)) rotateY(calc(var(--open)*-160deg));transition:transform .95s cubic-bezier(.3,.7,.2,1)}
+.bk-open .bk-cover>.bk-front{position:absolute;left:0;top:0;transform:none;backface-visibility:hidden}
+.bk-inside{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;border-radius:8px 3px 3px 8px;display:grid;place-content:center;justify-items:center;gap:10px;color:#6b5320;font-family:var(--zp-serif);font-size:calc(var(--w)*.05);letter-spacing:.2em;text-transform:uppercase;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.35),transparent 60%),repeating-linear-gradient(45deg,#d9bd78 0 6px,#cfb06a 6px 12px);box-shadow:inset -8px 0 14px -6px rgba(0,0,0,.35)}
+.bk-inside svg{width:calc(var(--w)*.18);height:calc(var(--w)*.18)}
+.bk-leaf{position:absolute;left:50%;top:50%;width:calc(var(--w) - 6px);height:calc(var(--h) - 8px);margin:calc((var(--h) - 8px)/-2) 0 0 calc((var(--w) - 6px)/-2);transform-style:preserve-3d;transform-origin:0 50%;transform:translateZ(calc(var(--d)/2 - 1px)) rotateY(calc(var(--leaf)*-152deg));transition:transform .95s cubic-bezier(.3,.7,.2,1)}
+.bk-leaf>.bk-page{position:absolute;inset:0;backface-visibility:hidden}
+.bk-leaf>.leaf-back{transform:rotateY(180deg)}
+.bk-page1{width:calc(var(--w) - 6px);height:calc(var(--h) - 8px);transform:translate(-50%,-50%) translateZ(calc(var(--d)/2 - 3px))}
+.bk-page{display:flex;flex-direction:column;gap:calc(var(--w)*.035);padding:calc(var(--w)*.11) calc(var(--w)*.1);color:var(--zp-ink);border-radius:2px 6px 6px 2px;background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 9%),#fbf6ea;box-shadow:inset 0 0 0 1px #eadfca;overflow:hidden}
+.leaf-back{border-radius:6px 2px 2px 6px;background:linear-gradient(270deg,rgba(0,0,0,.08),transparent 9%),#fbf6ea}
+.pg-k{font-size:calc(var(--w)*.04);letter-spacing:.26em;text-transform:uppercase;color:var(--zp-gold-ink);font-weight:600}
+.pg-t{font-family:var(--zp-serif);font-size:calc(var(--w)*.1);line-height:1.08;font-weight:600}
+.pg-t.big{font-size:calc(var(--w)*.12);margin-top:auto}
+.pg-t i{color:var(--zp-gold-ink);font-weight:400}
+.pg-l{display:block;height:calc(var(--w)*.018);border-radius:3px;background:#e4d8bf}
+.pg-l.s{width:72%}.pg-l.s2{width:55%}
+.pg-rule{width:40%;height:1px;background:var(--zp-gold)}
+.pg-by{font-family:var(--zp-serif);font-style:italic;font-size:calc(var(--w)*.055);color:#5d6377}
+.pg-imp{margin-top:auto;font-size:calc(var(--w)*.032);letter-spacing:.18em;text-transform:uppercase;color:#8f8676}
+.pg-cta{margin-top:auto;font-size:calc(var(--w)*.045);font-weight:600;color:var(--zp-gold-ink)}
+.pg-n{position:absolute;bottom:calc(var(--w)*.05);right:calc(var(--w)*.08);font-family:var(--zp-serif);font-size:calc(var(--w)*.04);color:#8f8676}
+.pg-toc{display:flex;gap:10px;align-items:baseline;font-family:var(--zp-serif);font-size:calc(var(--w)*.05);border-bottom:1px dotted #d8ccb2;padding-bottom:4px}
+.pg-toc b{color:var(--zp-gold-ink);min-width:1.6em;font-weight:600}
+
+/* homepage: scroll-driven (zeal.js sets --o on the scene) */
+.scene .bk-open{--open:calc(.07 + var(--o,0)*.93);--leaf:clamp(0,(var(--o,0) - .5)*2.2,1);--by:calc(-32deg + var(--o,0)*24deg)}
+.scene .bk-open .bk-cover,.scene .bk-open .bk-leaf,.scene .bk-open{transition-duration:.35s}
+.bk-float.b1{transform:translate(calc(-56% + var(--o,0)*110px),-50%) translateZ(40px)}
+.open-hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-30%);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--zp-gold-2);opacity:calc(1 - var(--o,0)*5);display:flex;gap:8px;align-items:center;pointer-events:none}
+.open-hint span{display:inline-block;animation:hintbob 1.6s ease-in-out infinite}
+@keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.scene .fc4{top:6px;right:-6px;animation-delay:-4s;transform:translateZ(130px)}
+.tp-mini{display:inline-flex;gap:2px}
+.tp-mini i{font-style:normal;width:15px;height:15px;display:grid;place-items:center;background:#00b67a;color:#fff;font-size:.6rem;border-radius:2px}
+.fc4 b{color:#fff}
+
+/* inner heroes: the book opens on hover */
+.hero-book{cursor:pointer}
+.hero-book .bk-open{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.hero-book:hover .bk-open,.hero-book:focus-within .bk-open,.hero-book.is-open .bk-open{--open:1;--leaf:1;--by:-6deg;--bx:4deg}
+.hero-book:hover .bk-leaf,.hero-book.is-open .bk-leaf{transition-delay:.4s}
+.hero-book:hover,.hero-book.is-open{translate:70px 0;transition:translate .9s cubic-bezier(.3,.7,.2,1)}
+.hero-book{transition:translate .9s cubic-bezier(.3,.7,.2,1)}
+.hero-book .open-tip{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--zp-gold-2);opacity:.85;transition:opacity .3s;white-space:nowrap}
+.hero-book{position:relative}
+.hero-book:hover .open-tip,.hero-book.is-open .open-tip{opacity:0}
+@media (prefers-reduced-motion:reduce){.bk-open .bk-cover,.bk-leaf{transition:none}.scene .bk-open{--open:.07;--leaf:0}}
+/* homepage book also opens when hovered */
+.stage:hover .scene .bk-open{--open:1;--leaf:1;--by:-8deg}
+.stage:hover .scene .bk-open .bk-cover,.stage:hover .scene .bk-open .bk-leaf{transition-duration:.95s}
+.stage:hover .scene .bk-open .bk-leaf{transition-delay:.35s}
+.stage:hover .bk-float.b1{transform:translate(calc(-56% + 110px),-50%) translateZ(40px);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.bk-float.b1{transition:transform .35s ease-out}
+.stage:hover .open-hint{opacity:0}
+.scene .fc2{margin-top:calc(var(--o,0)*120px);transition:margin .5s ease-out}
+.stage:hover .scene .fc2{margin-top:120px}
+.scene .fc2{opacity:calc(1 - var(--o,0)*2.5);transition:opacity .4s}
+.stage:hover .scene .fc2{opacity:0}
