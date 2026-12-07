@@ -607,3 +607,10 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 .tp-title{display:block;font-family:var(--zp-serif);font-size:1.1rem;margin-bottom:6px}
 .rv.hl .tp-title{color:#fff}
 .tp-card .tp-stars{display:flex}.tp-card strong{display:block}
+/* review author line: avatar initial + name above meta */
+.rv .who .av{display:grid;place-items:center;font-size:1rem;color:var(--zp-gold-2);flex:none}
+.rv.hl .who .av{color:var(--zp-ink)}
+.rv .who>span:last-child{display:block;font-size:inherit;color:inherit}
+.rv .who>span:last-child>span{display:block;font-size:.8rem;color:var(--zp-muted)}
+.rv.hl .who>span:last-child>span{color:var(--zp-muted-d)}
+.rv.hl .who b{color:#fff}

@@ -54,7 +54,7 @@ def trustpilot_section():
     score = d.get("trustscore")
     count = d.get("review_count")
     card = f"""<div class="rating-card tp-card reveal">
-        <span class="score">{e(str(score)) if score else "★"}</span>
+        {('<span class="score">' + e(str(score)) + '</span>') if score else ''}
         <div>{stars(score or 5)}<strong>Trustpilot{(" · " + e(str(count)) + " reviews") if count else ""}</strong><br>
         <a href="{e(d.get("profile_url", ""))}" target="_blank" rel="noopener">See all reviews on Trustpilot</a></div>
       </div>"""

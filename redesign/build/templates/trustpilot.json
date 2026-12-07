@@ -3,5 +3,38 @@
   "profile_url": "https://www.trustpilot.com/review/zealpublishers.com",
   "trustscore": null,
   "review_count": null,
-  "reviews": []
+  "reviews": [
+    {
+      "name": "Priscilla Reid",
+      "stars": 5,
+      "title": "Zeal publisher",
+      "text": "Zeal publisher: Mike Wolford has help me in so many wonderful ways. As a first-time author. MIKE Wolford help to make everything for me so easy. The task was very smooth for me. I would recommend this company for any first time publisher.",
+      "date": "Dec 2026",
+      "country": "US"
+    },
+    {
+      "name": "Charles Lochner",
+      "stars": 5,
+      "title": "Zeal Publishers with the help of their…A very pleasant experience since I began at the end of July.",
+      "text": "Zeal Publishers with the help of their agent Mike Wolford has provided me with all the help I needed to publish my book. They have made the task easy for me as a first-time author. With Mike Wolford’s help i have been able to navigate the path to publishing with unexpected ease.",
+      "date": "Oct 22, 2026",
+      "country": "US"
+    },
+    {
+      "name": "Neal",
+      "stars": 5,
+      "title": "Amazing Publisher's",
+      "text": "I was given a team member who was my contact throughout the process. He was easy to reach and replied with what I needed quickly & efficiently.",
+      "date": "Nov 26, 2026",
+      "country": "US"
+    },
+    {
+      "name": "Dr. Alejandro Plascencia",
+      "stars": 5,
+      "title": "",
+      "text": "They are the best and Mike Wolford he is the best great customer service I’m very happy",
+      "date": "Oct 23, 2026",
+      "country": "US"
+    }
+  ]
 }
