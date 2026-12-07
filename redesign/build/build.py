@@ -604,8 +604,27 @@ def mark_nav(doc, path):
     top = "/" + path.strip("/").split("/")[0] if path != "/" else "/"
     return doc.replace(f'<li><a href="{top}">', f'<li><a href="{top}" aria-current="page" style="color:#fff">', 1) if top != "/" else doc
 
+def home_stories():
+    cards = "".join(f"""<a class="cs-card reveal" href="/case-studies/{c['slug']}">
+      <span class="cs-media"><img src="/media/case-studies/{c['slug']}.jpg" alt="{esc(c['name'])}" loading="lazy" width="480" height="853"><span class="cs-play">&#9654; Watch</span></span>
+      <span class="cs-body"><span class="tag">{esc(c['genre'])}</span><b>{esc(c['name'])}</b><i>{esc(c['book'])}</i><span class="cs-hl">&ldquo;{esc(c['pull'])}&rdquo;</span><span class="go">Read the story →</span></span>
+    </a>""" for c in CASES)
+    return f"""<section id="stories" aria-labelledby="st-h">
+  <div class="wrap">
+    <div class="rv-head"><div class="sec-head reveal" style="margin:0"><span class="eyebrow">Author stories · on video</span>
+      <h2 id="st-h">Real authors. <em>Real books.</em></h2><p class="lead">Hear it from them: where they started, what we did together, and the book they now hold.</p></div>
+      <a class="btn btn-line reveal" href="/case-studies">All case studies {ico('arrow')}</a></div>
+    <div class="cs-grid">{cards}</div>
+  </div>
+</section>
+"""
+
 def render_home(soup, path):
-    return assemble(soup, path, HOME_MAIN.replace('<main id="main">', "").replace("</main>", ""), own_ld=HOME_LD)
+    main = HOME_MAIN.replace('<main id="main">', "").replace("</main>", "")
+    i = main.find('<section class="reviews" id="reviews"')
+    if i > -1:
+        main = main[:i] + home_stories() + main[i:]
+    return assemble(soup, path, main, own_ld=HOME_LD)
 
 def render_generic(soup, path):
     main = soup.find("main") or soup.body
@@ -1063,6 +1082,38 @@ def render_legacy(soup, path):
     inner = inner.replace(SITE + "/", "/")
     return assemble(soup, path, f'{hero}<div class="legacy" id="tool">{inner}</div>', legacy=True)
 
+# ---------------------------------------------------------------- SEO fixes from the audit
+H1_FIX = {  # slogan H1s that did not carry the search phrase
+    "/services": ("Everything your book needs, <em>under one roof.</em>", "Book publishing services: everything your book needs, <em>under one roof.</em>"),
+    "/packages": ("Three editions. <em>One standard.</em>", "Book publishing packages: three editions, <em>one standard.</em>"),
+}
+
+def seo_fixes(path, doc):
+    if path in H1_FIX:
+        old, new = H1_FIX[path]
+        doc = doc.replace(f"<h1>{old}</h1>", f"<h1>{new}</h1>", 1)
+    if path == "/ghostwriter-for-founders-ceos":
+        doc = re.sub(r"<h1>(.*?)</h1>", lambda m: "<h1>Ghostwriter for founders &amp; CEOs: " + m.group(1)[0].lower() + m.group(1)[1:] + "</h1>", doc, count=1, flags=re.S)
+    if path == "/answers" and '"FAQPage"' not in doc:
+        s = BeautifulSoup(doc, "lxml")
+        qa = []
+        for h in s.select("main h2, main h3"):
+            q = h.get_text(" ", strip=True)
+            if not q.endswith("?") or len(q) > 140:
+                continue
+            parts = []
+            for sib in h.find_next_siblings():
+                if sib.name in ("h2", "h3"):
+                    break
+                parts.append(sib.get_text(" ", strip=True))
+            ans = " ".join(p for p in parts if p).strip()
+            if len(ans) > 30:
+                qa.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans[:900]}})
+        if qa:
+            ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa})
+            doc = doc.replace("</head>", f'<script type="application/ld+json">{ld}</script>\n</head>', 1)
+    return doc
+
 # ---------------------------------------------------------------- main
 def route(path):
     if path == "/":
@@ -1088,6 +1139,7 @@ def main():
         src = os.path.join(SRC, fn + ".html")
         soup = BeautifulSoup(open(src, encoding="utf-8").read(), "lxml")
         doc = mark_nav(route(path)(soup, path), path)
+        doc = seo_fixes(path, doc)
         out = os.path.join(ROOT, "index.html" if path == "/" else path.strip("/") + "/index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         open(out, "w", encoding="utf-8").write(doc)

@@ -20,7 +20,9 @@ Then open http://localhost:8000. Forms, chat, and the AI tools call the live bac
 | `static/` | Mirror of the live `/static` assets (tool engines, chat, fonts, blog images) |
 | `build/build.py` | The generator |
 | `build/source/` | Snapshot of every live page used as content source (Dec 2026) |
-| `build/templates/` | Homepage body, header, footer, icon sprite |
+| `build/templates/` | Homepage body, header, footer, icon sprite, `trustpilot.json`, `case_studies.json` |
+| `build/extras.py` | Per-page OG images, sitemap, robots, llms.txt |
+| `media/` | Case-study videos and posters, OG images |
 
 ## How pages are built
 
@@ -40,6 +42,7 @@ Each page keeps its original title, meta description, canonical URL, Open Graph 
 
 ```bash
 python3 redesign/build/build.py              # all pages
+python3 redesign/build/extras.py             # then: OG images, sitemap.xml, robots.txt, llms.txt
 python3 redesign/build/build.py /about /blog # just these
 ```
 
@@ -47,4 +50,4 @@ To refresh the content, replace the files in `build/source/` with new snapshots 
 
 ## Checked
 
-All 98 pages were loaded in Chromium at 1280px and 390px. Every page has exactly one H1 and a canonical link, no horizontal overflow, no JavaScript errors, and no missing assets.
+All 104 pages were loaded in Chromium at 1280px and 390px. Every page has exactly one H1 and a canonical link, no horizontal overflow, no JavaScript errors, and no missing assets.
