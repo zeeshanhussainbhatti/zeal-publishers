@@ -692,3 +692,17 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
   .bk3d{transition:none}
 }
 @media (max-width:900px){.rv-on .reveal{transform:translateY(24px)}.rv-on .reveal.in{transform:none}}
+
+/* 3D book peeking out behind hero form cards (service pages, contact, call-me) */
+.qwrap{position:relative}
+.qwrap>.qcard,.qwrap>.form-card{position:relative;z-index:1}
+.q-book{position:absolute;top:-18px;right:-118px;z-index:0;perspective:1200px;pointer-events:none;transform:rotate(10deg)}
+.q-book .bk3d{--by:-34deg;--bx:8deg}
+.q-book .bk-bob{animation-duration:9s}
+.page-hero:hover .q-book .bk3d{--by:-22deg}
+@media (max-width:1240px){.q-book{right:-46px;top:-14px}}
+@media (max-width:900px){.q-book{display:none}}
+
+.q-book .bk-k,.q-book .bk-t,.q-book .bk-a span{visibility:hidden}
+.q-book .bk-a{justify-content:flex-end}
+.q-book .bk-a svg{width:42px;height:42px}
