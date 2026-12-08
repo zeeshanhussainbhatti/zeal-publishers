@@ -38,11 +38,28 @@ Then open http://localhost:8000. Forms, chat, and the AI tools call the live bac
 
 Each page keeps its original title, meta description, canonical URL, Open Graph tags and JSON-LD. Every lead form keeps the live contract (`POST /inbound`, same field names, `form_type`, `page`, honeypot, and hidden `magnet`/`segment` fields), and `zeal-capture.js`, `callnow-strip.js`, `gtag-events.js` and the live chat and voice assistant are loaded on every page.
 
+## V2 (3D and scroll motion) at /v2
+
+`build/v2.py` copies every page to `/v2/...` and adds:
+
+- **Homepage:** a WebGL hero (Three.js) with lit 3D books and gold dust, plus a pinned scroll story where a manuscript becomes a book on a shelf (`build/v2src/home3d.js`, bundled to `assets/v2/home3d.js`).
+- **Every page:** smooth scrolling (Lenis), headings that rise word by word in 3D, cards that arrive from depth, hero books that open as you scroll, parallax images, and a reading progress bar (`assets/v2/v2.js`, GSAP + ScrollTrigger).
+- A V1 / V2 switch on every V2 page. Motion is off for `prefers-reduced-motion`, and the CSS books stay as the fallback without WebGL.
+
+To rebundle the 3D module after editing `build/v2src/home3d.js` (needs `three` and `esbuild` from npm):
+
+```bash
+npx esbuild redesign/build/v2src/home3d.js --bundle --minify --format=esm --outfile=redesign/assets/v2/home3d.js
+```
+
+Libraries in `assets/v2/vendor/`: Three.js (MIT), GSAP (GSAP Standard "no charge" licence), Lenis (MIT).
+
 ## Rebuild after editing
 
 ```bash
 python3 redesign/build/build.py              # all pages
 python3 redesign/build/extras.py             # then: OG images, sitemap.xml, robots.txt, llms.txt
+python3 redesign/build/v2.py                 # then: the /v2 version
 python3 redesign/build/build.py /about /blog # just these
 ```
 

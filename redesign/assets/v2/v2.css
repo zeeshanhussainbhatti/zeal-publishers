@@ -1,0 +1,64 @@
+/* Zeal Publishers V2: styles for the WebGL scenes and scroll motion. Loaded after zeal.css. */
+html.v2.rv-on .reveal{opacity:1!important;transition:none!important}
+html.v2.rv-on .reveal:not(.stage){transform:none!important}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+
+/* progress bar */
+.v2-progress{position:fixed;left:0;top:0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--zp-gold),var(--zp-gold-2));box-shadow:0 0 12px rgba(230,201,127,.6);pointer-events:none}
+
+/* split words */
+.v2-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em;perspective:600px}
+.v2-wi{display:inline-block;transform-origin:50% 100%;will-change:transform}
+
+/* homepage hero: WebGL canvas replaces the CSS books */
+.stage[data-v2-hero] .v2-canvas{position:absolute;inset:-40px -60px -20px -60px;width:calc(100% + 120px);height:calc(100% + 60px);z-index:0;display:block;pointer-events:none}
+.stage[data-v2-hero].is-3d .bk-float,.stage[data-v2-hero].is-3d .bk-shadow,.stage[data-v2-hero].is-3d .open-hint{display:none!important}
+.stage[data-v2-hero].is-3d .scene{transform:none!important}
+.stage[data-v2-hero].is-3d .float-card{z-index:2}
+.stage[data-v2-hero].is-3d .fc2{opacity:1!important;margin-top:0!important}
+html.no-webgl .v2-canvas{display:none}
+
+/* the scroll story */
+.v2-story{position:relative;height:520vh;background:radial-gradient(1200px 700px at 70% 30%,rgba(201,162,74,.12),transparent 60%),var(--zp-ink);color:#fff}
+.v2-story-pin{position:sticky;top:0;height:100vh;overflow:hidden}
+.v2-story canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v2-story-head{position:absolute;left:0;right:0;top:12vh;z-index:2;pointer-events:none}
+.v2-story-head .eyebrow{color:var(--zp-gold-2)}
+.v2-story-head h2{color:#fff;font-size:clamp(1.8rem,3.6vw,2.8rem);margin-top:10px;max-width:15ch}
+.v2-story-head h2 em{color:var(--zp-gold-2)}
+.v2-steps{position:absolute;left:0;right:0;bottom:12vh;z-index:2;pointer-events:none}
+.v2-step{position:absolute;left:0;bottom:0;max-width:420px;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1);
+  background:rgba(13,19,34,.55);border:1px solid rgba(230,201,127,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;padding:22px 24px}
+.v2-step.on{opacity:1;transform:none}
+.v2-step .n{font-family:var(--zp-serif);color:var(--zp-gold-2);font-size:1.1rem}
+.v2-step h3{font-size:1.6rem;margin:4px 0 8px;color:#fff}
+.v2-step p{color:var(--zp-muted-d);font-size:.98rem}
+.v2-step .dur{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--zp-gold-2)}
+.v2-dots{position:absolute;right:28px;top:50%;transform:translateY(-50%);z-index:2;display:grid;gap:14px}
+.v2-dot{width:10px;height:10px;border-radius:50%;border:1px solid var(--zp-gold-2);transition:background .3s,transform .3s}
+.v2-dot.on{background:var(--zp-gold-2);transform:scale(1.15)}
+.v2-scrollcue{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--zp-muted-d)}
+html.no-webgl .v2-story{height:auto}
+html.no-webgl .v2-story-pin{position:relative;height:auto;padding:90px 0}
+html.no-webgl .v2-steps{position:relative;bottom:auto;display:grid;gap:14px}
+html.no-webgl .v2-step{position:relative;opacity:1;transform:none}
+@media (max-width:900px){
+  .v2-story{height:460vh}
+  .v2-story-head{top:9vh}
+  .v2-steps{bottom:13vh}
+  .v2-step{max-width:none;padding:16px 18px}
+  .v2-step h3{font-size:1.25rem}
+  .v2-step p{font-size:.9rem}
+  .v2-dots{right:12px;gap:10px}
+  .stage[data-v2-hero] .v2-canvas{inset:-30px -40px -10px -40px;width:calc(100% + 80px);height:calc(100% + 40px)}
+}
+
+/* V1 / V2 switch */
+.v2-switch{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:rgba(13,19,34,.88);border:1px solid rgba(230,201,127,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.78rem;font-weight:600;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.v2-switch a,.v2-switch span{padding:7px 13px;border-radius:999px;color:#d7dcea;text-decoration:none}
+.v2-switch span{background:linear-gradient(135deg,var(--zp-gold-2),var(--zp-gold));color:var(--zp-ink)}
+@media (max-width:900px){.v2-switch{bottom:auto;top:auto;left:50%;transform:translateX(-50%);bottom:84px}}
+@media (min-width:901px){.v2-step{max-width:360px}.v2-steps{bottom:9vh}}
+html.v2 .platforms,html.v2 .cs-media,html.v2 .post-card .pc-img,html.v2 .hero-img{overflow:hidden}

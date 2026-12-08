@@ -71,7 +71,7 @@ def og_image(title, kicker, out):
 def pages():
     for f in sorted(glob.glob(os.path.join(ROOT, "**", "index.html"), recursive=True)):
         rel = os.path.relpath(f, ROOT)
-        if rel.startswith(("build", "static", "media")):
+        if rel.startswith(("build", "static", "media", "v2")):
             continue
         path = "/" + rel[:-len("index.html")].rstrip("/")
         yield (path if path != "/" else "/"), f
