@@ -1013,3 +1013,9 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 @media (max-width:420px){.pl-scene{transform:scale(.66) rotateY(-8deg);margin:-80px 0 -90px}}
 @media (prefers-reduced-motion:reduce){.pl-card,.pl-pin,.pl-stamp{transition:none}}
 @media (max-width:900px){.place{width:100%;min-width:0}.place>.pl-scene{justify-self:start;margin-left:calc(50% - 220px)}.pl-credit{max-width:100%;padding:0 4px}}
+
+.vswitch{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(13,19,34,.88);border:1px solid rgba(230,201,127,.35);font-size:.74rem;font-weight:600}
+.vswitch a,.vswitch span{padding:6px 11px;border-radius:999px;color:#d7dcea}
+.vswitch span{background:linear-gradient(135deg,var(--zp-gold-2),var(--zp-gold));color:var(--zp-ink)}
+@media (max-width:900px){.vswitch{left:10px;bottom:86px;font-size:.66rem;padding:3px}.vswitch a,.vswitch span{padding:5px 8px}}
+html.v2 .vswitch{display:none}

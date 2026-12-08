@@ -62,3 +62,4 @@ html.no-webgl .v2-step{position:relative;opacity:1;transform:none}
 @media (max-width:900px){.v2-switch{bottom:auto;top:auto;left:50%;transform:translateX(-50%);bottom:84px}}
 @media (min-width:901px){.v2-step{max-width:360px}.v2-steps{bottom:9vh}}
 html.v2 .platforms,html.v2 .cs-media,html.v2 .post-card .pc-img,html.v2 .hero-img{overflow:hidden}
+@media (max-width:900px){.v2-switch.v2-switch{left:10px;right:auto;bottom:86px;transform:none;font-size:.66rem;gap:2px;padding:3px;opacity:.92}.v2-switch a,.v2-switch span{padding:5px 8px}}

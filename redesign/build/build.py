@@ -190,6 +190,7 @@ def chat_scripts(soup):
 
 def foot(soup, legacy=False):
     out = [FOOTER, DOCK, f'<script src="{asset("/assets/zeal.js")}" defer></script>']
+    out.append('<nav class="vswitch" aria-label="Design version"><span aria-current="true">V1</span><a href="/v2">V2</a><a href="/v3">V3</a></nav>')
     out += ['<script src="%s" defer></script>' % s for s in COMMON_SRC]
     if legacy:
         # original page scripts, in order (tool data + engines + chat loaders)

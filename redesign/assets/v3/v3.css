@@ -1,0 +1,76 @@
+/* Zeal Publishers V3 "Editorial Emerald": the brand's own emerald and amber, an editorial
+   type scale and sharper paper-like cards. Loaded after zeal.css and v2.css on /v3 pages. */
+:root{
+  --zp-ink:#0b3d2c; --zp-ink-2:#0e4733; --zp-ink-3:#14573f; --zp-zline:#1f6b50;
+  --zp-paper:#f6f1e6; --zp-paper-2:#e8dfcc; --zp-card:#fffdf7;
+  --zp-gold:#e19a1b; --zp-gold-2:#f4c06a; --zp-gold-ink:#9a5d06;
+  --zp-red:#c2412d; --zp-text:#17201b; --zp-muted:#56605a; --zp-muted-d:#b7cdc0;
+  --zp-serif:"Playfair Display","Fraunces",Georgia,serif;
+  --zp-r:10px; --zp-shadow:0 24px 60px -28px rgba(4,36,26,.45);
+}
+body{background:var(--zp-paper)}
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+h2 em,h1 em{font-weight:400}
+
+/* paper grain on light sections */
+main>section:not(.dark):not(.page-hero):not(.hero):not(.cta):not(.v2-story){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* top bar + header */
+.topbar{background:var(--zp-gold);color:#2a1a02;border-bottom:0}
+.topbar b{color:#2a1a02}
+header.site{background:rgba(6,42,30,.9);border-bottom:1px solid rgba(244,192,106,.18)}
+.brand-mark{border-radius:8px;background:linear-gradient(145deg,var(--zp-gold-2),var(--zp-gold))}
+.brand-name{font-family:var(--zp-serif);font-weight:700}
+.menu a:hover::after{background:var(--zp-gold)}
+
+/* buttons: squared, editorial */
+.btn{border-radius:6px;letter-spacing:.01em}
+.btn-gold{background:var(--zp-gold);color:#1f1402;box-shadow:0 12px 28px -12px rgba(225,154,27,.75)}
+.btn-gold:hover{background:var(--zp-gold-2)}
+.btn-ink{background:var(--zp-ink)}
+.btn-line:hover{background:var(--zp-ink);border-color:var(--zp-ink)}
+
+/* heroes */
+.hero,.page-hero{background:radial-gradient(900px 520px at 88% -10%,rgba(244,192,106,.20),transparent 60%),radial-gradient(700px 420px at -10% 115%,rgba(225,154,27,.12),transparent 60%),linear-gradient(170deg,#0d4532,#062a1e 70%)}
+.hero h1,.page-hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);line-height:1.02}
+.page-hero h1{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.eyebrow::before{width:34px;height:2px}
+.answer-box{border-color:rgba(244,192,106,.35);background:rgba(255,255,255,.04)}
+.trust-row svg,.ticks svg{color:var(--zp-gold-2)}
+
+/* 3D page heroes: the WebGL canvas sits behind the hero content */
+.page-hero[data-v3-hero]{isolation:isolate}
+.page-hero[data-v3-hero]>canvas.v3-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.page-hero[data-v3-hero]>.wrap{position:relative;z-index:1}
+.page-hero[data-v3-hero].is-3d .hero-book,.page-hero[data-v3-hero].is-3d .q-book{visibility:hidden}
+.page-hero[data-v3-hero].is-3d .ph-grid.has-book{min-height:420px}
+html.no-webgl canvas.v3-canvas{display:none}
+
+/* cards: paper with crisp corners and an amber rule on hover */
+.svc,.pk,.tool,.hub-grid>a,.post-card,.rv,.cards .card,.cs-card,.related>a,.qcard,.form-card,.selector,.calc,.tldr,.toc,.side-cta,.colophon>div,.promise .col,.callcard,.rating-card,.cs-svcs,.cs-steps li,.content dl,.table-wrap,.proof-grid{border-radius:var(--zp-r)!important}
+.svc:hover,.tool:hover,.hub-grid>a:hover,.post-card:hover,.related>a:hover,.cs-card:hover,.cards .card:hover{border-color:var(--zp-gold)}
+.svc.big,.pk.feat,.panel,.calc-out,.side-cta,.callcard,.rv.hl,.promise .no,.cs-pull{background:linear-gradient(160deg,#0f4a36,#06281c)!important}
+.badge{background:var(--zp-gold);color:#1f1402}
+.tab[aria-selected="true"]{background:var(--zp-ink);border-color:var(--zp-ink)}
+.tab[aria-selected="true"] .n{background:var(--zp-gold);border-color:var(--zp-gold)}
+.chip{background:rgba(244,192,106,.14);color:var(--zp-gold-2);border-color:rgba(244,192,106,.3)}
+.table-wrap th{background:var(--zp-ink)}
+.content a{color:var(--zp-gold-ink)}
+.post-card .tag,.cs-body .tag,.pk .tier,.tl .tag{color:var(--zp-gold-ink)}
+.v2-progress{background:linear-gradient(90deg,var(--zp-gold),var(--zp-gold-2))}
+
+/* dark sections & footer */
+.process,.cta,.v2-story{background:radial-gradient(1000px 600px at 75% 25%,rgba(244,192,106,.14),transparent 60%),linear-gradient(170deg,#0b3d2c,#05241a)!important}
+.platforms{background:#0a3527;border-color:#14573f}
+.proof-grid b{color:var(--zp-ink)}
+footer{background:#03190f}
+.f-bottom{border-color:#0f3a2a}
+.socials a{border-color:#174e39}
+.mbar{background:rgba(6,42,30,.95)}
+.zc-launch,.zc-vlaunch{background:#0b3d2c;border-color:rgba(244,192,106,.4)}
+.pl-stamp{background:linear-gradient(150deg,#f8cf7f,#e19a1b 60%,#b06f08)}
+.tp-stars i.on{background:#00b67a}
+
+/* version switch */
+.v2-switch{background:rgba(6,42,30,.9);border-color:rgba(244,192,106,.4)}
+.v2-switch span{background:var(--zp-gold);color:#1f1402}

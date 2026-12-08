@@ -10,7 +10,12 @@ import {
   MathUtils, Color,
 } from 'three';
 
-const NAVY = '#16213f', NAVY2 = '#0a0f1f', GOLD = '#c9a24a', GOLD2 = '#e6c97f', CREAM = '#f6efe1';
+const V3 = document.documentElement.dataset.theme === 'v3';
+const V3MAP = { '#25345f': '#0f5a40', '#16213f': '#0b3d2c', '#0a0f1f': '#04241a', '#070b16': '#03190f', '#1c2848': '#0d4a35',
+  '#1f2c52': '#0e4d37', '#18223f': '#0d4a35', '#c9a24a': '#e19a1b', '#e6c97f': '#f4c06a', '#f0d58f': '#f8cf7f', '#9c7a2c': '#b06f08',
+  '#7d5f1f': '#8c5300', '#8a6a22': '#9a5d06', '#d9b965': '#eeb24a', '#a5822f': '#b97810', '#8a93b8': '#a9c2b3' };
+const C = (hex) => (V3 && V3MAP[hex.toLowerCase()]) || hex;
+const NAVY = C('#16213f'), NAVY2 = C('#0a0f1f'), GOLD = C('#c9a24a'), GOLD2 = C('#e6c97f'), CREAM = C('#f6efe1');
 const SERIF = '"Fraunces", Georgia, serif', SANS = '"Inter", system-ui, sans-serif';
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => t * t * (3 - 2 * t);                       // smoothstep
@@ -27,19 +32,19 @@ function canvasTex(w, h, draw) {
 function coverTex(title1 = 'Your', title2 = 'Story,', title3 = 'Published.', kicker = 'A ZEAL EDITION', palette = 'navy') {
   return canvasTex(1024, 1424, (g, w, h) => {
     const bg = g.createLinearGradient(0, 0, w, h);
-    if (palette === 'gold') { bg.addColorStop(0, '#f0d58f'); bg.addColorStop(.5, GOLD); bg.addColorStop(1, '#9c7a2c'); }
-    else if (palette === 'crimson') { bg.addColorStop(0, '#9c3a30'); bg.addColorStop(1, '#4a1511'); }
-    else { bg.addColorStop(0, '#25345f'); bg.addColorStop(.55, NAVY); bg.addColorStop(1, NAVY2); }
+    if (palette === 'gold') { bg.addColorStop(0, C('#f0d58f')); bg.addColorStop(.5, GOLD); bg.addColorStop(1, C('#9c7a2c')); }
+    else if (palette === 'crimson') { bg.addColorStop(0, C('#9c3a30')); bg.addColorStop(1, C('#4a1511')); }
+    else { bg.addColorStop(0, C('#25345f')); bg.addColorStop(.55, NAVY); bg.addColorStop(1, NAVY2); }
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const ink = palette === 'gold' ? NAVY2 : GOLD2;
     g.strokeStyle = ink; g.globalAlpha = .7; g.lineWidth = 4; g.strokeRect(54, 54, w - 108, h - 108); g.globalAlpha = 1;
     g.fillStyle = ink; g.font = `600 34px ${SANS}`; g.textAlign = 'left';
     g.save(); g.letterSpacing = '12px'; g.fillText(kicker, 110, 170); g.restore();
     g.fillRect(110, 200, 220, 3);
-    g.fillStyle = palette === 'gold' ? NAVY2 : '#ffffff'; g.font = `600 150px ${SERIF}`;
+    g.fillStyle = palette === 'gold' ? NAVY2 : C('#ffffff'); g.font = `600 150px ${SERIF}`;
     g.fillText(title1, 104, 640);
     g.fillStyle = ink; g.font = `italic 400 150px ${SERIF}`; g.fillText(title2, 104, 800);
-    g.fillStyle = palette === 'gold' ? NAVY2 : '#ffffff'; g.font = `600 150px ${SERIF}`; g.fillText(title3, 104, 960);
+    g.fillStyle = palette === 'gold' ? NAVY2 : C('#ffffff'); g.font = `600 150px ${SERIF}`; g.fillText(title3, 104, 960);
     g.fillStyle = ink; g.font = `600 30px ${SANS}`; g.save(); g.letterSpacing = '10px'; g.fillText('YOUR NAME', 110, h - 130); g.restore();
     g.beginPath(); g.arc(w - 170, h - 150, 46, 0, Math.PI * 2); g.lineWidth = 3; g.strokeStyle = ink; g.stroke();
     g.font = `italic 400 60px ${SERIF}`; g.textAlign = 'center'; g.fillText('Z', w - 170, h - 128);
@@ -48,9 +53,9 @@ function coverTex(title1 = 'Your', title2 = 'Story,', title3 = 'Published.', kic
 function spineTex(text, palette = 'navy') {
   return canvasTex(160, 1424, (g, w, h) => {
     const bg = g.createLinearGradient(0, 0, w, 0);
-    if (palette === 'gold') { bg.addColorStop(0, '#7d5f1f'); bg.addColorStop(.5, GOLD); bg.addColorStop(1, '#8a6a22'); }
-    else if (palette === 'crimson') { bg.addColorStop(0, '#3a0f0c'); bg.addColorStop(.5, '#7a2a22'); bg.addColorStop(1, '#3a0f0c'); }
-    else { bg.addColorStop(0, '#070b16'); bg.addColorStop(.5, '#1c2848'); bg.addColorStop(1, '#070b16'); }
+    if (palette === 'gold') { bg.addColorStop(0, C('#7d5f1f')); bg.addColorStop(.5, GOLD); bg.addColorStop(1, C('#8a6a22')); }
+    else if (palette === 'crimson') { bg.addColorStop(0, C('#3a0f0c')); bg.addColorStop(.5, C('#7a2a22')); bg.addColorStop(1, C('#3a0f0c')); }
+    else { bg.addColorStop(0, C('#070b16')); bg.addColorStop(.5, C('#1c2848')); bg.addColorStop(1, C('#070b16')); }
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     g.fillStyle = palette === 'gold' ? NAVY2 : GOLD2;
     g.fillRect(20, 90, w - 40, 3); g.fillRect(20, h - 93, w - 40, 3);
@@ -59,8 +64,8 @@ function spineTex(text, palette = 'navy') {
   });
 }
 const pageEdgeTex = () => canvasTex(512, 64, (g, w, h) => {
-  g.fillStyle = '#efe5cf'; g.fillRect(0, 0, w, h);
-  for (let y = 0; y < h; y += 2) { g.fillStyle = y % 4 ? '#e2d4b6' : '#f7efdc'; g.fillRect(0, y, w, 1); }
+  g.fillStyle = C('#efe5cf'); g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 2) { g.fillStyle = y % 4 ? C('#e2d4b6') : C('#f7efdc'); g.fillRect(0, y, w, 1); }
 });
 function pageTex({ heading = '', sub = '', marks = false, lines = 18 } = {}) {
   return canvasTex(720, 1000, (g, w, h) => {
@@ -68,17 +73,17 @@ function pageTex({ heading = '', sub = '', marks = false, lines = 18 } = {}) {
     const grd = g.createLinearGradient(0, 0, 60, 0); grd.addColorStop(0, 'rgba(0,0,0,.10)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grd; g.fillRect(0, 0, 60, h);
     let y = 120;
-    if (sub) { g.fillStyle = '#8a6a22'; g.font = `700 22px ${SANS}`; g.save(); g.letterSpacing = '6px'; g.fillText(sub, 80, y); g.restore(); y += 70; }
-    if (heading) { g.fillStyle = '#0d1322'; g.font = `600 58px ${SERIF}`; heading.split('\n').forEach((l) => { g.fillText(l, 80, y); y += 66; }); y += 20; }
+    if (sub) { g.fillStyle = C('#8a6a22'); g.font = `700 22px ${SANS}`; g.save(); g.letterSpacing = '6px'; g.fillText(sub, 80, y); g.restore(); y += 70; }
+    if (heading) { g.fillStyle = C('#0d1322'); g.font = `600 58px ${SERIF}`; heading.split('\n').forEach((l) => { g.fillText(l, 80, y); y += 66; }); y += 20; }
     for (let i = 0; i < lines && y < h - 80; i++, y += 40) {
-      g.fillStyle = '#d9cbb0'; g.fillRect(80, y, (i % 5 === 4 ? .55 : .9 - (i % 3) * .06) * (w - 160), 9);
+      g.fillStyle = C('#d9cbb0'); g.fillRect(80, y, (i % 5 === 4 ? .55 : .9 - (i % 3) * .06) * (w - 160), 9);
     }
     if (marks) {
-      g.strokeStyle = '#b8382c'; g.lineWidth = 5; g.lineCap = 'round';
+      g.strokeStyle = C('#b8382c'); g.lineWidth = 5; g.lineCap = 'round';
       g.beginPath(); g.ellipse(300, 330, 150, 34, -.06, 0, Math.PI * 2); g.stroke();
       g.beginPath(); g.moveTo(90, 470); g.lineTo(520, 466); g.stroke();
       g.beginPath(); g.moveTo(560, 580); g.lineTo(600, 540); g.lineTo(640, 600); g.stroke();
-      g.fillStyle = '#b8382c'; g.font = `italic 400 40px ${SERIF}`; g.fillText('tighten', 520, 300); g.fillText('¶ new para', 420, 680);
+      g.fillStyle = C('#b8382c'); g.font = `italic 400 40px ${SERIF}`; g.fillText('tighten', 520, 300); g.fillText('¶ new para', 420, 680);
     }
   });
 }
@@ -86,9 +91,9 @@ function pageTex({ heading = '', sub = '', marks = false, lines = 18 } = {}) {
 function backTex(palette = 'navy') {
   return canvasTex(1024, 1424, (g, w, h) => {
     const bg = g.createLinearGradient(0, 0, w, h);
-    if (palette === 'gold') { bg.addColorStop(0, '#d9b965'); bg.addColorStop(1, '#9c7a2c'); }
-    else if (palette === 'crimson') { bg.addColorStop(0, '#7a2a22'); bg.addColorStop(1, '#3a0f0c'); }
-    else { bg.addColorStop(0, '#1f2c52'); bg.addColorStop(1, NAVY2); }
+    if (palette === 'gold') { bg.addColorStop(0, C('#d9b965')); bg.addColorStop(1, C('#9c7a2c')); }
+    else if (palette === 'crimson') { bg.addColorStop(0, C('#7a2a22')); bg.addColorStop(1, C('#3a0f0c')); }
+    else { bg.addColorStop(0, C('#1f2c52')); bg.addColorStop(1, NAVY2); }
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const ink = palette === 'gold' ? NAVY2 : GOLD2;
     g.fillStyle = ink; g.font = `italic 400 58px ${SERIF}`; g.textAlign = 'left';
@@ -100,15 +105,38 @@ function backTex(palette = 'navy') {
   });
 }
 
+function wrapCoverTex(title, kicker) {
+  return canvasTex(1024, 1424, (g, w, h) => {
+    const bg = g.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, C('#25345f')); bg.addColorStop(.55, NAVY); bg.addColorStop(1, NAVY2);
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.strokeStyle = GOLD2; g.globalAlpha = .7; g.lineWidth = 4; g.strokeRect(54, 54, w - 108, h - 108); g.globalAlpha = 1;
+    g.fillStyle = GOLD2; g.font = `600 30px ${SANS}`; g.save(); g.letterSpacing = '10px'; g.fillText(kicker.toUpperCase().slice(0, 30), 110, 170); g.restore();
+    g.fillRect(110, 198, 220, 3);
+    let size = 118, lines;
+    const words = title.split(/\s+/);
+    for (; size >= 64; size -= 6) {           // largest size whose wrapped title fits in 6 lines
+      g.font = `600 ${size}px ${SERIF}`; lines = []; let cur = '';
+      words.forEach((wd) => { const t = cur ? cur + ' ' + wd : wd; if (g.measureText(t).width > w - 220 && cur) { lines.push(cur); cur = wd; } else cur = t; });
+      if (cur) lines.push(cur);
+      if (lines.length * size * 1.08 < 780) break;
+    }
+    lines.forEach((l, i) => { g.fillStyle = i === lines.length - 1 ? GOLD2 : '#ffffff'; g.font = `${i === lines.length - 1 ? 'italic 400' : '600'} ${size}px ${SERIF}`; g.fillText(l, 104, 470 + i * size * 1.08); });
+    g.fillStyle = GOLD2; g.font = `600 30px ${SANS}`; g.save(); g.letterSpacing = '10px'; g.fillText('ZEAL PUBLISHERS', 110, h - 130); g.restore();
+    g.beginPath(); g.arc(w - 170, h - 150, 46, 0, Math.PI * 2); g.lineWidth = 3; g.strokeStyle = GOLD2; g.stroke();
+    g.font = `italic 400 60px ${SERIF}`; g.textAlign = 'center'; g.fillText('Z', w - 170, h - 128);
+  });
+}
+
 /* ---------- a book: page block + back cover + spine + hinged front cover ---------- */
-function makeBook({ w = 2.1, h = 2.9, d = .42, palette = 'navy', title = ['Your', 'Story,', 'Published.'], spine = 'YOUR STORY · ZEAL', inside = true } = {}) {
+function makeBook({ w = 2.1, h = 2.9, d = .42, palette = 'navy', title = ['Your', 'Story,', 'Published.'], spine = 'YOUR STORY · ZEAL', inside = true, cover = null } = {}) {
   const book = new Group();
   const board = .05, edge = pageEdgeTex();
-  const coverMat = new MeshStandardMaterial({ map: coverTex(...title, 'A ZEAL EDITION', palette), roughness: .55, metalness: .15 });
-  const plainMat = new MeshStandardMaterial({ color: palette === 'gold' ? GOLD : palette === 'crimson' ? '#6e221c' : NAVY, roughness: .6, metalness: .12 });
+  const coverMat = new MeshStandardMaterial({ map: cover || coverTex(...title, 'A ZEAL EDITION', palette), roughness: .55, metalness: .15 });
+  const plainMat = new MeshStandardMaterial({ color: palette === 'gold' ? GOLD : palette === 'crimson' ? C('#6e221c') : NAVY, roughness: .6, metalness: .12 });
   const spineMat = new MeshStandardMaterial({ map: spineTex(spine, palette), roughness: .55, metalness: .15 });
   const pageSide = new MeshStandardMaterial({ map: edge, roughness: .9 });
-  const pageTop = new MeshStandardMaterial({ color: '#efe5cf', roughness: .9 });
+  const pageTop = new MeshStandardMaterial({ color: C('#efe5cf'), roughness: .9 });
   const firstPage = new MeshStandardMaterial({ map: pageTex({ sub: 'CHAPTER ONE', heading: 'Your story\nstarts here.' }), roughness: .85 });
   // page block (+x right edge, +y up, +z front)
   const block = new Mesh(new BoxGeometry(w - .08, h - .1, d - board * 2), [pageSide, pageSide, pageTop, pageTop, firstPage, pageTop]);
@@ -120,7 +148,7 @@ function makeBook({ w = 2.1, h = 2.9, d = .42, palette = 'navy', title = ['Your'
   spineM.position.x = -w / 2; book.add(spineM);
   // the front cover hinges on the spine: rotate pivot.rotation.y to open (0 = closed, -PI*0.9 = open)
   const pivot = new Group(); pivot.position.set(-w / 2, 0, d / 2 - board / 2); book.add(pivot);
-  const insideMat = new MeshStandardMaterial({ color: inside ? '#d9bd78' : plainMat.color, roughness: .7 });
+  const insideMat = new MeshStandardMaterial({ color: inside ? C('#d9bd78') : plainMat.color, roughness: .7 });
   const front = new Mesh(new BoxGeometry(w, h, board), [plainMat, plainMat, plainMat, plainMat, coverMat, insideMat]);
   front.position.x = w / 2; pivot.add(front);
   book.userData = { pivot, block, w, h, d };
@@ -140,10 +168,10 @@ function shadowDisc(size, opacity = .55) {
   m.rotation.x = -Math.PI / 2; return m;
 }
 function lights(scene) {
-  scene.add(new AmbientLight('#8a93b8', .55));
-  const key = new DirectionalLight('#fff1d6', 2.4); key.position.set(-3, 5, 6); scene.add(key);
-  const rim = new DirectionalLight('#e6c97f', 1.2); rim.position.set(4, 2, -4); scene.add(rim);
-  const glow = new PointLight('#c9a24a', 6, 12); glow.position.set(2, -1, 3); scene.add(glow);
+  scene.add(new AmbientLight(C('#8a93b8'), .55));
+  const key = new DirectionalLight(C('#fff1d6'), 2.4); key.position.set(-3, 5, 6); scene.add(key);
+  const rim = new DirectionalLight(C('#e6c97f'), 1.2); rim.position.set(4, 2, -4); scene.add(rim);
+  const glow = new PointLight(C('#c9a24a'), 6, 12); glow.position.set(2, -1, 3); scene.add(glow);
 }
 function makeRenderer(canvas) {
   const r = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -208,7 +236,7 @@ function story() {
   const renderer = makeRenderer(canvas), scene = new Scene();
   const camera = new PerspectiveCamera(34, 1, .1, 100);
   lights(scene);
-  const fill = new DirectionalLight('#ffffff', 1.4); fill.position.set(1, 2, 8); scene.add(fill);
+  const fill = new DirectionalLight(C('#ffffff'), 1.4); fill.position.set(1, 2, 8); scene.add(fill);
   const desk = shadowDisc(9, .5); desk.position.y = -.02; scene.add(desk);
 
   // loose manuscript pages
@@ -224,7 +252,7 @@ function story() {
   const book = makeBook({ d: .34 }); book.visible = false; scene.add(book);
   // the shelf with neighbours, our gap at x = 0.95
   const shelf = new Group(); shelf.position.set(0, 0, -.2); shelf.visible = false; scene.add(shelf);
-  const plank = new Mesh(new BoxGeometry(9.5, .14, 1.1), new MeshStandardMaterial({ color: '#7a5a2a', roughness: .7 }));
+  const plank = new Mesh(new BoxGeometry(9.5, .14, 1.1), new MeshStandardMaterial({ color: C('#7a5a2a'), roughness: .7 }));
   plank.position.y = -1.52; shelf.add(plank);
   const neighbours = [['crimson', 2.6, .42, 'MEMOIR'], ['gold', 2.35, .5, 'THE FOUNDER'], ['navy', 2.75, .38, 'POEMS'], ['crimson', 2.45, .46, 'COOKBOOK'],
     ['navy', 2.6, .55, 'A NOVEL'], ['gold', 2.2, .36, 'FOR KIDS'], ['navy', 2.5, .44, 'FIELD NOTES']];
@@ -304,11 +332,62 @@ function story() {
   sec.classList.add('is-3d');
 }
 
+/* ---------- 3. inner-page heroes (V3): the page's own title on a 3D book ---------- */
+function pageHero() {
+  const hero = document.querySelector('[data-v3-hero]'); if (!hero) return;
+  const canvas = hero.querySelector('canvas.v3-canvas');
+  const h1 = hero.querySelector('h1'), eb = hero.querySelector('.eyebrow');
+  const onlyDust = !!hero.querySelector('.place, .cs-stage, .qcard, .form-card');   // photos, authors and forms keep the stage
+  const renderer = makeRenderer(canvas), scene = new Scene();
+  const camera = new PerspectiveCamera(30, 1, .1, 100); camera.position.set(0, 0, 10);
+  lights(scene);
+  let book = null;
+  if (!onlyDust) {
+    const title = (h1 ? h1.textContent : 'Zeal Publishers').replace(/\s+/g, ' ').trim();
+    const kicker = (eb ? eb.textContent.split('·')[0] : 'Zeal Publishers').trim();
+    book = makeBook({ cover: wrapCoverTex(title.length > 70 ? title.slice(0, 68) + '…' : title, kicker), spine: title.slice(0, 26).toUpperCase() });
+    scene.add(book);
+  }
+  const dust = makeDust(isSmall() ? 70 : 140, 12); scene.add(dust);
+  let mx = 0, my = 0, tx = 0, ty = 0, open = 0;
+  if (!calm) window.addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
+  const visible = whenVisible(hero, (on) => { if (on) loop(); });
+  const t0 = performance.now();
+  function place() {                                   // keep the book in the right-hand third of the hero
+    if (!book) return;
+    const vw = 2 * Math.tan(MathUtils.degToRad(15)) * 10 * camera.aspect;
+    const small = innerWidth < 900, form = !!hero.querySelector('.qcard, .form-card');
+    book.visible = !small;                              // phones: the dust only, the text stays clear
+    book.userData.baseX = form ? vw * .45 : vw * .27; book.userData.baseY = form ? .9 : 0;
+    book.scale.setScalar(form ? .72 : 1);
+  }
+  function loop() {
+    if (!visible()) return;
+    const t = (performance.now() - t0) / 1000;
+    mx += (tx - mx) * .06; my += (ty - my) * .06;
+    const r = hero.getBoundingClientRect();
+    open += ((calm ? .05 : clamp01(-r.top / (r.height * .5))) - open) * .12;
+    if (book) {
+      const o = ease(open);
+      book.userData.pivot.rotation.y = -o * Math.PI * .9 - .08;
+      book.rotation.set(.14 - my * .1 + Math.sin(t * .8) * .03, -.5 + o * .45 + mx * .3, .02);
+      book.position.set(book.userData.baseX + o * .9, book.userData.baseY + Math.sin(t * 1.1) * .08, o * .4);
+    }
+    dust.rotation.y = t * .03; dust.position.y = Math.sin(t * .3) * .2;
+    camera.position.x = mx * .3; camera.position.y = -my * .2; camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  }
+  const ro = new ResizeObserver(() => { fit(renderer, camera, hero); place(); renderer.render(scene, camera); }); ro.observe(hero);
+  fit(renderer, camera, hero); place(); loop();
+  hero.classList.add('is-3d');
+}
+
 function webglOK() {
   try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; }
 }
 function start() {
   if (!webglOK()) { document.documentElement.classList.add('no-webgl'); return; }
-  hero(); story();
+  hero(); story(); pageHero();
 }
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);

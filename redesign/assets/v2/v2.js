@@ -120,5 +120,17 @@
   // footer columns
   gsap.from('footer .f-grid > div', { y: 40, opacity: 0, stagger: .08, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: 'footer', start: 'top 92%', once: true } });
 
-  addEventListener('load', function () { ST.refresh(); });
+  // safety net: after a jump (End key, in-page link), anything already passed is shown at once
+  var sweepT = 0;
+  function sweep() {
+    var bottom = innerHeight * 1.05;
+    d.querySelectorAll('main h2 .v2-wi, ' + cardSel + ', main .eyebrow, main .lead, footer .f-grid > div').forEach(function (el) {
+      if (el.closest('.legacy, .v2-story')) return;
+      if (parseFloat(getComputedStyle(el).opacity) < .05 && el.getBoundingClientRect().top < bottom) {
+        gsap.to(el, { opacity: 1, yPercent: 0, y: 0, z: 0, rotateX: 0, duration: .5, overwrite: true, clearProps: 'transform' });
+      }
+    });
+  }
+  addEventListener('scroll', function () { clearTimeout(sweepT); sweepT = setTimeout(sweep, 350); }, { passive: true });
+  addEventListener('load', function () { ST.refresh(); setTimeout(sweep, 2500); });
 })();

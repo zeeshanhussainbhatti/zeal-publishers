@@ -54,12 +54,16 @@ npx esbuild redesign/build/v2src/home3d.js --bundle --minify --format=esm --outf
 
 Libraries in `assets/v2/vendor/`: Three.js (MIT), GSAP (GSAP Standard "no charge" licence), Lenis (MIT).
 
+## V3 (Editorial Emerald) at /v3
+
+The same 104 pages in the brand's own emerald (#064530) and amber (#EF9A10), with Playfair Display headings, paper-grain sections and squared editorial cards (`assets/v3/v3.css`). It keeps all of V2's scroll motion, and every inner page hero also gets a WebGL scene: the page's title printed on a 3D book with gold dust (form, photo and author heroes keep their content and get the dust only). The 3D module switches palette from `<html data-theme="v3">`. `build/v2.py` builds both: `python3 build/v2.py` (or `python3 build/v2.py v3`).
+
 ## Rebuild after editing
 
 ```bash
 python3 redesign/build/build.py              # all pages
 python3 redesign/build/extras.py             # then: OG images, sitemap.xml, robots.txt, llms.txt
-python3 redesign/build/v2.py                 # then: the /v2 version
+python3 redesign/build/v2.py                 # then: the /v2 and /v3 versions
 python3 redesign/build/build.py /about /blog # just these
 ```
 
