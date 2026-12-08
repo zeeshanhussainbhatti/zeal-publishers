@@ -20,6 +20,8 @@ Usage:  python3 build/build.py            (writes into the redesign/ folder)
 import html, json, math, os, re, sys
 from datetime import date
 from bs4 import BeautifulSoup, NavigableString, Comment, Tag
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from popups import popup_book
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "build", "source")
@@ -693,7 +695,7 @@ def render_generic(soup, path):
     out.append(cta_section(path, hidden))
     return assemble(soup, path, "\n".join(out))
 
-def hero_from(b, path, hidden):
+def hero_from(b, path, hidden, right=None):
     h1 = b.find("h1")
     crumbs = get_crumbs(b, [("Home", "/"), (short_title(path), None)])
     eb = None
@@ -717,7 +719,7 @@ def hero_from(b, path, hidden):
     extra += TRUST if not trust else '<ul class="trust-row">' + "".join(f"<li>{ico('check')}{esc(li.get_text(' ', strip=True))}</li>" for li in trust.find_all("li")) + "</ul>"
     if eb and eb.strip().lower() == h1.get_text(" ", strip=True).lower():
         eb = "Zeal Publishers · " + (crumbs[1][0] if len(crumbs) > 2 else "Services")
-    return page_hero(crumbs, eb, inline_html(h1), lede, extra, quick_quote(path, hidden), path=path)
+    return page_hero(crumbs, eb, inline_html(h1), lede, extra, right if right is not None else quick_quote(path, hidden), path=path)
 
 def fmt_date(s):
     m = re.search(r"(\d{4})-(\d{2})-(\d{2})", s or "")
@@ -777,7 +779,7 @@ def render_state(soup, path):
     main = soup.find("main")
     hero_b = main.select_one(".lg-hero")
     hidden = hidden_fields(soup)
-    hero = hero_from(hero_b, path, hidden)
+    hero = hero_from(hero_b, path, hidden, right=popup_book(path.rsplit("/", 1)[-1]) or None)
     by = hero_b.select_one(".lg-byline")
     if by:
         hero = hero.replace('<div class="hero-ctas">', f'<p style="color:#8f98b3;font-size:.86rem;margin-top:18px">{esc(by.get_text(" ", strip=True))}</p><div class="hero-ctas">', 1)
@@ -785,7 +787,7 @@ def render_state(soup, path):
     body = r.node(main.select_one(".lg-body"))
     article = f"""<section class="sec"><div class="wrap article-grid">
   <article class="content">{body}</article>
-  <aside class="side">{toc_html(r.ids)}{side_cta(path)}</aside>
+  <aside class="side">{quick_quote(path, hidden)}{toc_html(r.ids)}</aside>
 </div></section>"""
     fq = main.select_one("#faq")
     h2 = fq.find("h2") if fq else None
