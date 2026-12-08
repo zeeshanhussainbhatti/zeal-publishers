@@ -51,6 +51,7 @@ def transform(rel, html):
     path = "/" + rel[:-len("index.html")]
     html = LINK.sub(lambda m: f'href="/v2/{m.group(1)}"', html)
     html = html.replace('<span class="open-tip">Hover to open</span>', '<span class="open-tip">Scroll to open</span>')
+    html = html.replace('href="/v2/"', 'href="/v2"').replace('href="/v2/?', 'href="/v2?').replace('href="/v2/#', 'href="/v2#')
     html = html.replace('<meta name="theme-color"', '<meta name="robots" content="noindex, follow">\n<meta name="theme-color"', 1)
     head = (f'<link rel="stylesheet" href="{ver("/assets/v2/v2.css")}">\n')
     html = html.replace("</head>", head + "</head>", 1)
