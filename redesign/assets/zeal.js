@@ -166,7 +166,7 @@ document.querySelectorAll('.hero-book').forEach(function (b) {
   fit(); window.addEventListener('resize', fit);
 })();
 
-/* Local guides: the pop-up book's layers stand up when it comes into view; the book follows the pointer */
+/* Local guides: the photo stack deals in when it comes into view and follows the pointer */
 (function () {
   var pu = document.querySelector('[data-popup]'); if (!pu) return;
   var up = function () { pu.classList.add('is-up'); };
@@ -175,7 +175,7 @@ document.querySelectorAll('.hero-book').forEach(function (b) {
     io.observe(pu);
   } else up();
   if (!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches)) return;
-  var tilt = pu.querySelector('.pu-tilt'), hero = pu.closest('.page-hero') || pu, raf = 0;
+  var tilt = pu.querySelector('[data-tilt]'), hero = pu.closest('.page-hero') || pu, raf = 0;
   hero.addEventListener('pointermove', function (e) {
     var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
     cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { tilt.style.setProperty('--mx', x.toFixed(3)); tilt.style.setProperty('--my', y.toFixed(3)); });

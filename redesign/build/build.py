@@ -21,7 +21,7 @@ import html, json, math, os, re, sys
 from datetime import date
 from bs4 import BeautifulSoup, NavigableString, Comment, Tag
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from popups import popup_book
+from popups import popup_book, place_photos
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "build", "source")
@@ -779,7 +779,7 @@ def render_state(soup, path):
     main = soup.find("main")
     hero_b = main.select_one(".lg-hero")
     hidden = hidden_fields(soup)
-    hero = hero_from(hero_b, path, hidden, right=popup_book(path.rsplit("/", 1)[-1]) or None)
+    hero = hero_from(hero_b, path, hidden, right=place_photos(path.rsplit("/", 1)[-1]) or None)
     by = hero_b.select_one(".lg-byline")
     if by:
         hero = hero.replace('<div class="hero-ctas">', f'<p style="color:#8f98b3;font-size:.86rem;margin-top:18px">{esc(by.get_text(" ", strip=True))}</p><div class="hero-ctas">', 1)

@@ -1,0 +1,92 @@
+{
+  "new-jersey": [
+    {
+      "file": "/media/places/new-jersey-a.jpg",
+      "caption": "Barnegat Lighthouse, Long Beach Island",
+      "title": "File:2009 07 03 - 7113 - Barnegat Light - Barnegat Lighthouse (3703202150).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2009_07_03_-_7113_-_Barnegat_Light_-_Barnegat_Lighthouse_(3703202150).jpg",
+      "license": "CC BY-SA 2.0",
+      "artist": "thisisbossi"
+    },
+    {
+      "file": "/media/places/new-jersey-b.jpg",
+      "caption": "Cape May Lighthouse at sunset",
+      "title": "File:Cape May Lighthouse September 2020 002.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Cape_May_Lighthouse_September_2020_002.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "King of Hearts"
+    }
+  ],
+  "new-york": [
+    {
+      "file": "/media/places/new-york-a.jpg",
+      "caption": "The Statue of Liberty",
+      "title": "File:Statue of Liberty frontal 2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_frontal_2.jpg",
+      "license": "Public domain",
+      "artist": "Daniel Schwen"
+    },
+    {
+      "file": "/media/places/new-york-b.jpg",
+      "caption": "Brooklyn Bridge and Lower Manhattan",
+      "title": "File:Brooklyn Bridge, view from Brooklyn Bridge Park, New York City, 20231002 0909 1574.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge,_view_from_Brooklyn_Bridge_Park,_New_York_City,_20231002_0909_1574.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Jakub Hałun"
+    }
+  ],
+  "pennsylvania": [
+    {
+      "file": "/media/places/pennsylvania-a.jpg",
+      "caption": "The Liberty Bell, with Independence Hall behind",
+      "title": "File:Liberty Bell, Philadelphia 20240528.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Liberty_Bell,_Philadelphia_20240528.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "颐园居"
+    },
+    {
+      "file": "/media/places/pennsylvania-b.jpg",
+      "caption": "Independence Hall, Philadelphia",
+      "title": "File:Independence Hall 008.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Independence_Hall_008.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Foolish Productions Photography"
+    }
+  ],
+  "delaware": [
+    {
+      "file": "/media/places/delaware-a.jpg",
+      "caption": "The Delaware Memorial Bridge",
+      "title": "File:Delaware Memorial Bridge From NJ Side.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Delaware_Memorial_Bridge_From_NJ_Side.jpg",
+      "license": "CC BY 2.0",
+      "artist": "Glenn Petrucci"
+    },
+    {
+      "file": "/media/places/delaware-b.jpg",
+      "caption": "A vintage postcard of the bridge",
+      "title": "File:Delaware Memorial Bridge, near Wilmington, Delaware (89985).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Delaware_Memorial_Bridge,_near_Wilmington,_Delaware_(89985).jpg",
+      "license": "Public domain",
+      "artist": "Tichnor Brothers, Publisher"
+    }
+  ],
+  "texas": [
+    {
+      "file": "/media/places/texas-a.jpg",
+      "caption": "The Alamo, San Antonio",
+      "title": "File:Mission San Antonio aka Alamo.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Mission_San_Antonio_aka_Alamo.jpg",
+      "license": "CC BY-SA 2.5",
+      "artist": "Cqui"
+    },
+    {
+      "file": "/media/places/texas-b.jpg",
+      "caption": "Texas State Capitol, Austin",
+      "title": "File:2025 Texas State Capitol 02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:2025_Texas_State_Capitol_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Farragutful"
+    }
+  ]
+}

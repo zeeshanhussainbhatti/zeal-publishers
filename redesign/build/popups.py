@@ -98,3 +98,34 @@ def popup_book(slug):
   </div>
   <div class="pu-label"><b>{s['name']}</b> &middot; {s['nick']}<span>{s['landmark']}</span></div>
 </div>"""
+
+
+# ---------------------------------------------------------------- real photos (current design)
+import html as _html, json as _json, os as _os
+_PHOTOS = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "templates", "place_photos.json"), encoding="utf-8"))
+_ABBR = {"new-jersey": "NJ", "new-york": "NY", "pennsylvania": "PA", "delaware": "DE", "texas": "TX"}
+_PIN = {"new-jersey": "Long Beach Island, NJ", "new-york": "New York Harbor, NY", "pennsylvania": "Philadelphia, PA",
+        "delaware": "New Castle, DE", "texas": "San Antonio, TX"}
+
+def _credit(c):
+    e = _html.escape
+    who = e(c["artist"] or "Unknown")
+    lic = e(c["license"])
+    return f'<a href="{e(c["page"])}" target="_blank" rel="noopener">{e(c["caption"].split(",")[0])}</a>: {who}, {lic}'
+
+def place_photos(slug):
+    s, ph = STATES.get(slug), _PHOTOS.get(slug)
+    if not s or not ph:
+        return ""
+    e = _html.escape
+    a, b = ph[0], ph[1]
+    credits = " &middot; ".join(_credit(c) for c in ph)
+    return f"""<div class="place" data-popup>
+  <div class="pl-scene" data-tilt>
+    <figure class="pl-card pl-b"><img src="{b['file']}" alt="{e(b['caption'])}" width="560" height="420" loading="lazy"><figcaption>{e(b['caption'])}</figcaption></figure>
+    <figure class="pl-card pl-a"><img src="{a['file']}" alt="{e(a['caption'])}" width="640" height="800" fetchpriority="high"><figcaption>{e(a['caption'])}</figcaption></figure>
+    <div class="pl-pin"><svg><use href="#i-pin"/></svg>{e(_PIN[slug])}</div>
+    <div class="pl-stamp" aria-hidden="true"><span class="pl-st-k">Local guide &middot; 2026</span><b>{_ABBR[slug]}</b><span class="pl-st-n">{e(s['name'])}</span><span class="pl-st-s">{e(s['nick'])}</span></div>
+  </div>
+  <p class="pl-credit">Photos via Wikimedia Commons: {credits}</p>
+</div>"""

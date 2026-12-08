@@ -979,3 +979,37 @@ aside.side{position:sticky;top:100px;display:grid;gap:18px}
 @media (max-width:900px){.popup>.pu-tilt{justify-self:start;margin-left:calc(50% - 210px)}}
 @media (max-width:1520px){.nav-phone{display:none}}
 .nav-phone{display:none!important}
+
+/* =====================================================================
+   Local guides: real landmark photos as a 3D print stack
+   ===================================================================== */
+.place{position:relative;display:grid;justify-items:center;gap:14px;perspective:1400px}
+.pl-scene{position:relative;width:440px;height:470px;transform-style:preserve-3d;transform:rotateY(calc(-12deg + var(--mx,0)*10deg)) rotateX(calc(4deg + var(--my,0)*-6deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pl-card{position:absolute;margin:0;background:#fbf8f1;padding:10px 10px 0;border-radius:4px;box-shadow:0 30px 60px -24px rgba(0,0,0,.75),0 2px 0 rgba(0,0,0,.08);opacity:0;transition:opacity .7s ease,transform 1s cubic-bezier(.2,.9,.25,1)}
+.pl-card img{display:block;width:100%;height:auto;border-radius:2px}
+.pl-card figcaption{font-family:var(--zp-serif);font-style:italic;font-size:.8rem;color:#4a4f60;padding:9px 4px 11px;line-height:1.25}
+.pl-a{width:268px;right:6px;top:0;transform:translateZ(20px) translateY(40px) rotate(9deg)}
+.pl-b{width:250px;left:0;top:250px;transform:translateZ(-30px) translateY(40px) rotate(-14deg)}
+.place.is-up .pl-a{opacity:1;transform:translateZ(60px) rotate(3deg);transition-delay:.1s}
+.place.is-up .pl-b{opacity:1;transform:translateZ(0) rotate(-6deg);transition-delay:.3s}
+.pl-pin{position:absolute;left:14px;top:40px;transform:translateZ(100px);display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(13,19,34,.72);border:1px solid rgba(230,201,127,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.82rem;font-weight:600;opacity:0;transition:opacity .6s .6s}
+.pl-pin svg{width:16px;height:16px;color:var(--zp-gold-2)}
+.pl-stamp{position:absolute;left:38px;top:118px;width:122px;height:142px;transform:translateZ(120px) rotate(-8deg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--zp-ink);
+  background:linear-gradient(150deg,#f0d58f,#c9a24a 60%,#a5822f);padding:7px;opacity:0;transition:opacity .6s .75s;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.6px,transparent 95%,#000) -6px -6px/12px 12px;
+  mask:linear-gradient(#000 0 0) content-box add,radial-gradient(circle 3.6px,transparent 95%,#000) -6px -6px/12px 12px;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.pl-stamp::before{content:"";position:absolute;inset:13px;border:1px solid rgba(13,19,34,.45)}
+.pl-stamp b{font-family:var(--zp-serif);font-size:2.4rem;line-height:1;font-weight:700}
+.pl-st-k{font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.pl-st-n{font-family:var(--zp-serif);font-size:.9rem;font-weight:600}
+.pl-st-s{font-size:.55rem;letter-spacing:.08em;text-transform:uppercase}
+.place.is-up .pl-pin,.place.is-up .pl-stamp{opacity:1}
+.pl-credit{max-width:440px;font-size:.66rem;line-height:1.5;color:#7f88a3;text-align:center}
+.pl-credit a{color:#a8b0c6;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:900px){
+  .place{margin-top:14px}
+  .pl-scene{transform:scale(.76) rotateY(-8deg);margin:-56px 0 -64px}
+}
+@media (max-width:420px){.pl-scene{transform:scale(.66) rotateY(-8deg);margin:-80px 0 -90px}}
+@media (prefers-reduced-motion:reduce){.pl-card,.pl-pin,.pl-stamp{transition:none}}
+@media (max-width:900px){.place{width:100%;min-width:0}.place>.pl-scene{justify-self:start;margin-left:calc(50% - 220px)}.pl-credit{max-width:100%;padding:0 4px}}
